@@ -3,24 +3,18 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createAjv, ROOT } from './helpers';
-import { FS_KINDS, FS_PACKAGE, FS_SOURCE_FILES, FS_VERSION, fsSchemaPath, type FsKind } from '../scripts/fs-schemas';
+import { createAjv, FS_GLOBS, FS_KINDS, FS_SCHEMA_DIR, FS_VERSION, fsSchemaPath, lib, ROOT, type FsKind } from './helpers';
 import { SCHEMA_BASE_URL } from '../src/lib/site';
 import { writeSchemas } from '../scripts/generate-schemas.mjs';
 
 const yaml: { load(text: string): unknown } = createRequire(import.meta.url)('js-yaml');
 
 const FIXTURES = path.join(ROOT, 'test', 'fixtures', 'fs', FS_VERSION);
-const KINDS = Object.keys(FS_KINDS) as FsKind[];
-const kindsMatching = (rel: string): FsKind[] => KINDS.filter((k) => path.matchesGlob(rel, FS_KINDS[k].glob));
+const kindsMatching = (rel: string): FsKind[] => FS_KINDS.filter((k) => path.matchesGlob(rel, FS_GLOBS[k]));
 
 let tmp: string;
-const published = (kind: FsKind) =>
-  JSON.parse(fs.readFileSync(path.join(tmp, 'public', fsSchemaPath(kind)), 'utf8')) as Record<string, unknown>;
-
-function vendored(file: string): Record<string, unknown> {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, FS_PACKAGE.dir, file), 'utf8'));
-}
+const servedBytes = (kind: FsKind) => fs.readFileSync(path.join(tmp, 'public', fsSchemaPath(kind)));
+const published = (kind: FsKind) => JSON.parse(servedBytes(kind).toString('utf8')) as Record<string, unknown>;
 
 beforeAll(() => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-schemas-'));
@@ -29,41 +23,23 @@ beforeAll(() => {
 
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
-it('publishes exactly the four FS schema URLs', () => {
-  expect(KINDS.map(fsSchemaPath)).toEqual([
-    '/collection/v3.0.0/fs/definition.json',
-    '/collection/v3.0.0/fs/request.json',
-    '/collection/v3.0.0/fs/example.json',
-    '/collection/v3.0.0/fs/message.json',
-  ]);
+it('keeps one schema per documented file kind in schemas/draft-07/v3.0.0/fs/', () => {
+  expect(fs.readdirSync(FS_SCHEMA_DIR).sort()).toEqual(FS_KINDS.map((k) => `${k}.json`).sort());
 });
 
-it.each(KINDS)('serves %s.json as draft-07 with its own URL as $id', (kind) => {
+it.each(FS_KINDS)('serves %s.json byte for byte from schemas/draft-07/v3.0.0/fs/', (kind) => {
+  expect(servedBytes(kind).equals(fs.readFileSync(path.join(FS_SCHEMA_DIR, `${kind}.json`)))).toBe(true);
   expect(published(kind).$schema).toBe('http://json-schema.org/draft-07/schema#');
-  expect(published(kind).$id).toBe(`${SCHEMA_BASE_URL}${fsSchemaPath(kind)}`);
 });
 
-it.each(KINDS)('serves %s.json as the package file plus $id, title and description', (kind) => {
-  const { $id, title, description, ...rest } = published(kind);
-  const { description: _, ...source } = vendored(FS_KINDS[kind].packageFile);
-  expect(rest).toEqual(source);
+it("keeps the fs/ schemas out of the v3.0.0 collection schema's definitions", () => {
+  const dir = path.dirname(FS_SCHEMA_DIR);
+  const compiled = lib.compile(path.join(dir, 'collection.json'), dir, 'draft-07');
+  expect(Object.keys(compiled.definitions ?? {})).not.toContain('undefined');
+  expect(JSON.parse(fs.readFileSync(path.join(dir, 'collection.json'), 'utf8')).definitions).toEqual(compiled.definitions);
 });
 
-it('vendors exactly the package files the kinds read, plus provenance.json', () => {
-  const files = fs.readdirSync(path.join(ROOT, FS_PACKAGE.dir, 'schemas'), { recursive: true });
-  const all = [...files].map((f) => `schemas/${f}`).filter((f) => f.endsWith('.json'));
-  expect([...all, 'provenance.json'].sort()).toEqual([...FS_SOURCE_FILES, 'provenance.json'].sort());
-});
-
-it('records the package name, version and integrity that produced the vendored files', () => {
-  const provenance = JSON.parse(fs.readFileSync(path.join(ROOT, FS_PACKAGE.dir, 'provenance.json'), 'utf8'));
-  expect(provenance.name).toBe('@postman/v3.schemas');
-  expect(provenance.version).toMatch(/^\d+\.\d+\.\d+$/);
-  expect(provenance.integrity).toMatch(/^sha512-/);
-  expect(Object.keys(provenance).sort()).toEqual(['integrity', 'name', 'version']);
-});
-
-it('covers every FS_KINDS glob with at least one fixture, each fixture matching exactly one', () => {
+it('covers every documented glob with at least one fixture, each fixture matching exactly one', () => {
   const fixtures = fixtureFiles();
   const matched = new Set<FsKind>();
   for (const rel of fixtures) {
@@ -71,7 +47,7 @@ it('covers every FS_KINDS glob with at least one fixture, each fixture matching 
     expect(kinds).toHaveLength(1);
     matched.add(kinds[0]);
   }
-  expect(matched).toEqual(new Set(KINDS));
+  expect(matched).toEqual(new Set(FS_KINDS));
 });
 
 describe.each(fixtureFiles().map((rel) => ({ rel })))('$rel', ({ rel }) => {
@@ -97,7 +73,7 @@ const WRONG: Record<FsKind, object> = {
   message: { $kind: 'websocket-message', name: 'Hello' },
 };
 
-it.each(KINDS)('%s.json rejects a file of the wrong shape', (kind) => {
+it.each(FS_KINDS)('%s.json rejects a file of the wrong shape', (kind) => {
   const validate = createAjv('draft-07').compile(published(kind)) as (data: unknown) => boolean;
   expect(validate(WRONG[kind])).toBe(false);
 });

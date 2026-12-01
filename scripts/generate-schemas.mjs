@@ -15,7 +15,7 @@
  *   public/{resource}/json/{version}/{draft}/{resource}.json  (raw download, every draft)
  *   public/{resource}/{version}/{resource}.json               (raw download, viewer draft, next to the docs page)
  *   public/json/...                                           (legacy raw URLs, see legacy-urls.ts)
- *   public/collection/v3.0.0/fs/{kind}.json                   (FS schemas, built from vendor/@postman/v3.schemas, see fs-schemas.ts)
+ *   public/{resource}/{version}/fs/{file}.json                (copied as-is from schemas/{draft}/{version}/fs/, viewer draft)
  *   public/_headers                                           (static rules + canonical Links, see legacy-urls.ts)
  *   public/_redirects                                         (old docs URL 301s, see legacy-urls.ts)
  *
@@ -26,8 +26,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
-import { VIEWER_DRAFT, headersFile, legacyRedirectsFile, legacyUrls } from './legacy-urls.ts';
-import { FS_PACKAGE, fsSchemas } from './fs-schemas.ts';
+import { VIEWER_DRAFT, headersFile, legacyRedirectsFile, legacyUrls, viewerPage } from './legacy-urls.ts';
 
 const require = createRequire(import.meta.url);
 const semver = require('semver');
@@ -48,7 +47,6 @@ const SCHEMA_DIR = path.join(ROOT, 'schemas');
 const OUT_DIR = path.join(ROOT, 'src', 'generated');
 const SCHEMA_OUT_DIR = path.join(OUT_DIR, 'schemas');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const VENDOR_DIR = path.join(ROOT, FS_PACKAGE.dir);
 
 /** @param {string} p */
 const isDir = (p) => fs.statSync(p).isDirectory();
@@ -93,6 +91,29 @@ function listVersions() {
   }
 
   return versionsByDraft;
+}
+
+/**
+ * The v3 filesystem-format schemas in schemas/{VIEWER_DRAFT}/{version}/fs/, one per file
+ * kind, served unchanged next to the version's docs page.
+ *
+ * @param {string[]} versions
+ * @returns {{source: string, path: string}[]}
+ */
+function fsSchemaFiles(versions) {
+  return versions.flatMap((version) => {
+    const dir = path.join(SCHEMA_DIR, VIEWER_DRAFT, version, 'fs');
+
+    if (!fs.existsSync(dir)) {
+      return [];
+    }
+
+    return fs
+      .readdirSync(dir)
+      .filter((file) => file.endsWith('.json'))
+      .sort()
+      .map((file) => ({ source: path.join(dir, file), path: `${viewerPage(version)}/fs/${file}` }));
+  });
 }
 
 /** Compiled collection schema for schemas/{draft}/{version}. */
@@ -149,10 +170,10 @@ export function writeSchemas({ publicDir = PUBLIC_DIR, schemaOutDir = SCHEMA_OUT
     writeFile(path.join(publicDir, file.path), serialized.get(`${file.draft}/${file.version}`));
   }
 
-  const fsFiles = fsSchemas((file) => JSON.parse(fs.readFileSync(path.join(VENDOR_DIR, file), 'utf8')));
+  const fsFiles = fsSchemaFiles(versionsByDraft[VIEWER_DRAFT] ?? []);
 
   for (const file of fsFiles) {
-    writeFile(path.join(publicDir, file.path), file.content);
+    writeFile(path.join(publicDir, file.path), fs.readFileSync(file.source));
   }
 
   writeFile(path.join(publicDir, '_redirects'), legacyRedirectsFile(versionsByDraft));

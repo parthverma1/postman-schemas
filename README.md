@@ -26,6 +26,8 @@ The redirects from the old URLs (e.g. `/collection/json/<version>/draft-07/docs/
 
 Each schema under `schemas/<draft>/<version>/` is compiled into a single document (sibling definitions merged, `$ref`s kept, not dereferenced) by `pnpm generate:schemas` (run automatically before `dev`/`build`), which reuses the tooling in `lib/`. The compiled output and a manifest are written to `src/generated/` (git-ignored).
 
+The v3 filesystem-format schemas in `schemas/draft-07/v3.0.0/fs/` are copies of `definition.json` and the `generic-*.json` files from the `@postman/v3.schemas` package, renamed for the file kind each validates. They are served unchanged at `/collection/v3.0.0/fs/`.
+
 The underlying schema tooling is still available directly:
 
 ```

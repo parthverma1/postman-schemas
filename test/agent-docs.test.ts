@@ -1,14 +1,12 @@
 import { it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, schemaVersions } from './helpers';
-import { FS_KINDS, fsSchemaPath, type FsKind } from '../scripts/fs-schemas.ts';
+import { FS_GLOBS, FS_KINDS, fsSchemaPath, ROOT, schemaVersions } from './helpers';
 import { viewerPage, viewerRawPath, VIEWER_DRAFT } from '../scripts/legacy-urls.ts';
 import { SCHEMA_BASE_URL } from '../src/lib/site';
 
 const llms = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-const KINDS = Object.keys(FS_KINDS) as FsKind[];
 
 const versions = schemaVersions();
 const versionsByDraft: Record<string, string[]> = {};
@@ -24,7 +22,7 @@ it('llms.txt links only canonical schema.postman.com URLs', () => {
     '/',
     ...versionsByDraft[VIEWER_DRAFT].map((v) => viewerPage(v)),
     ...versionsByDraft[VIEWER_DRAFT].map((v) => viewerRawPath(v)),
-    ...KINDS.map(fsSchemaPath),
+    ...FS_KINDS.map(fsSchemaPath),
   ]);
 
   expect(urls.length).toBeGreaterThan(0);
@@ -33,9 +31,9 @@ it('llms.txt links only canonical schema.postman.com URLs', () => {
   }
 });
 
-it.each(KINDS)('llms.txt and README name the %s schema URL and its file glob', (kind) => {
+it.each(FS_KINDS)('llms.txt and README name the %s schema URL and its file glob', (kind) => {
   const url = `${SCHEMA_BASE_URL}${fsSchemaPath(kind)}`;
-  const glob = FS_KINDS[kind].glob;
+  const glob = FS_GLOBS[kind];
   expect(llms).toContain(url);
   expect(llms).toContain(glob);
   expect(readme).toContain(url);

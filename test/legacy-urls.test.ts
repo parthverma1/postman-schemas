@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { lib, ROOT, schemaVersions } from './helpers';
+import { FS_KINDS, fsSchemaPath, lib, ROOT, schemaVersions } from './helpers';
 import {
   headersFile,
   legacyRedirectsFile,
@@ -13,10 +13,8 @@ import {
   viewerRawPath,
   VIEWER_DRAFT,
 } from '../scripts/legacy-urls.ts';
-import { FS_KINDS, fsSchemaPath, type FsKind } from '../scripts/fs-schemas.ts';
 import { writeSchemas } from '../scripts/generate-schemas.mjs';
 
-const KINDS = Object.keys(FS_KINDS) as FsKind[];
 
 const versions = schemaVersions();
 const versionsByDraft: Record<string, string[]> = {};
@@ -146,7 +144,7 @@ it('serves pages via html_handling, with no rewrite (200) lines in _redirects', 
 });
 
 it('writes exactly the listed raw files', () => {
-  expect([...written].sort()).toEqual([...raw.map((f) => f.path), ...KINDS.map(fsSchemaPath)].sort());
+  expect([...written].sort()).toEqual([...raw.map((f) => f.path), ...FS_KINDS.map(fsSchemaPath)].sort());
 });
 
 describe.each(raw.map((f) => ({ ...f, label: `${f.path} = ${f.draft}/${f.version}` })))(
@@ -228,7 +226,7 @@ it('gives draft-04 URLs, the canonical URLs and the FS URLs no canonical Link', 
   const file = fs.readFileSync(path.join(tmp, 'public', '_headers'), 'utf8');
   const rules = parseHeaders(file);
 
-  const noLink = ['/json/collection/v2.1.0/collection.json', '/collection/json/latest/draft-04/collection.json', '/collection/v2.1.0/collection.json', ...KINDS.map(fsSchemaPath)];
+  const noLink = ['/json/collection/v2.1.0/collection.json', '/collection/json/latest/draft-04/collection.json', '/collection/v2.1.0/collection.json', ...FS_KINDS.map(fsSchemaPath)];
   for (const path of noLink) {
     expect(rules.get(path)?.Link).toBeUndefined();
   }
