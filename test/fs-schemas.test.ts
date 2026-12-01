@@ -43,17 +43,10 @@ it.each(KINDS)('serves %s.json as draft-07 with its own URL as $id', (kind) => {
   expect(published(kind).$id).toBe(`${SCHEMA_BASE_URL}${fsSchemaPath(kind)}`);
 });
 
-it.each(['request', 'example', 'message'] as const)('serves %s.json as the package file plus $id, title and description', (kind) => {
+it.each(KINDS)('serves %s.json as the package file plus $id, title and description', (kind) => {
   const { $id, title, description, ...rest } = published(kind);
-  expect(rest).toEqual(vendored(FS_KINDS[kind].packageFiles[0]));
-});
-
-it('serves definition.json as anyOf [collection.json, folder.json]', () => {
-  const collection = vendored(FS_KINDS.definition.packageFiles[0]);
-  const folder = vendored(FS_KINDS.definition.packageFiles[1]);
-  const { $schema, ...collectionRest } = collection;
-  const { $schema: _, ...folderRest } = folder;
-  expect(published('definition').anyOf).toEqual([collectionRest, folderRest]);
+  const { description: _, ...source } = vendored(FS_KINDS[kind].packageFile);
+  expect(rest).toEqual(source);
 });
 
 it('vendors exactly the package files the kinds read, plus provenance.json', () => {

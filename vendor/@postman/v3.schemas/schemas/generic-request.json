@@ -5,25 +5,32 @@
 			"type": "object",
 			"properties": {
 				"id": {
+					"description": "Identifier of the item.",
 					"type": "string"
 				},
 				"name": {
+					"description": "Display name of the item.",
 					"type": "string"
 				},
 				"description": {
+					"description": "Markdown documentation.",
 					"type": "string"
 				},
 				"$kind": {
 					"type": "string",
-					"const": "http-request"
+					"const": "http-request",
+					"description": "Type identifier for the request file."
 				},
 				"url": {
+					"description": "URL the request is sent to, including any query string.",
 					"type": "string"
 				},
 				"method": {
+					"description": "HTTP method of the request.",
 					"type": "string"
 				},
 				"headers": {
+					"description": "Headers sent with the request.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -31,18 +38,23 @@
 								"type": "object",
 								"properties": {
 									"key": {
-										"type": "string"
+										"type": "string",
+										"description": "Name of the entry."
 									},
 									"value": {
-										"type": "string"
+										"type": "string",
+										"description": "Value of the entry."
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									},
 									"$type": {
+										"description": "JSON Schema for the value, either a type name such as `number` or a serialized schema object.",
 										"type": "string"
 									}
 								},
@@ -65,6 +77,7 @@
 					]
 				},
 				"queryParams": {
+					"description": "Parameters appended to the URL query string.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -72,6 +85,7 @@
 								"type": "object",
 								"properties": {
 									"key": {
+										"description": "Name of the entry.",
 										"oneOf": [
 											{
 												"type": "string"
@@ -82,6 +96,7 @@
 										]
 									},
 									"value": {
+										"description": "Value of the entry.",
 										"oneOf": [
 											{
 												"type": "string"
@@ -92,12 +107,15 @@
 										]
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									},
 									"$type": {
+										"description": "JSON Schema for the value, either a type name such as `number` or a serialized schema object.",
 										"type": "string"
 									}
 								},
@@ -123,6 +141,7 @@
 					]
 				},
 				"pathVariables": {
+					"description": "Values substituted for `:name` segments in the URL path.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -130,18 +149,23 @@
 								"type": "object",
 								"properties": {
 									"key": {
-										"type": "string"
+										"type": "string",
+										"description": "Name of the entry."
 									},
 									"value": {
-										"type": "string"
+										"type": "string",
+										"description": "Value of the entry."
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									},
 									"$type": {
+										"description": "JSON Schema for the value, either a type name such as `number` or a serialized schema object.",
 										"type": "string"
 									}
 								},
@@ -164,13 +188,15 @@
 					]
 				},
 				"body": {
+					"description": "Payload sent with the request.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"type": {
 									"type": "string",
-									"const": "none"
+									"const": "none",
+									"description": "Format of the request body."
 								}
 							},
 							"required": [
@@ -183,7 +209,8 @@
 							"properties": {
 								"type": {
 									"type": "string",
-									"const": "formdata"
+									"const": "formdata",
+									"description": "Format of the request body."
 								},
 								"content": {
 									"type": "array",
@@ -194,21 +221,27 @@
 												"properties": {
 													"type": {
 														"type": "string",
-														"const": "text"
+														"const": "text",
+														"description": "Kind of form part."
 													},
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the entry."
 													},
 													"value": {
-														"type": "string"
+														"type": "string",
+														"description": "Value of the entry."
 													},
 													"contentType": {
+														"description": "Content type sent for this part.",
 														"type": "string"
 													},
 													"description": {
+														"description": "Human-readable note about the entry.",
 														"type": "string"
 													},
 													"disabled": {
+														"description": "Whether the entry is excluded from the request.",
 														"type": "boolean"
 													}
 												},
@@ -224,12 +257,15 @@
 												"properties": {
 													"type": {
 														"type": "string",
-														"const": "file"
+														"const": "file",
+														"description": "Kind of form part."
 													},
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the entry."
 													},
 													"src": {
+														"description": "Path to the file, or paths for a multi-file field.",
 														"oneOf": [
 															{
 																"type": "string"
@@ -243,12 +279,15 @@
 														]
 													},
 													"contentType": {
+														"description": "Content type sent for this part.",
 														"type": "string"
 													},
 													"description": {
+														"description": "Human-readable note about the entry.",
 														"type": "string"
 													},
 													"disabled": {
+														"description": "Whether the entry is excluded from the request.",
 														"type": "boolean"
 													}
 												},
@@ -260,7 +299,8 @@
 												"additionalProperties": false
 											}
 										]
-									}
+									},
+									"description": "Parts of the multipart body."
 								}
 							},
 							"required": [
@@ -274,9 +314,11 @@
 							"properties": {
 								"type": {
 									"type": "string",
-									"const": "urlencoded"
+									"const": "urlencoded",
+									"description": "Format of the request body."
 								},
 								"content": {
+									"description": "Fields encoded into the body as a query string.",
 									"oneOf": [
 										{
 											"type": "array",
@@ -284,15 +326,19 @@
 												"type": "object",
 												"properties": {
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the entry."
 													},
 													"value": {
-														"type": "string"
+														"type": "string",
+														"description": "Value of the entry."
 													},
 													"disabled": {
+														"description": "Whether the entry is excluded from the request.",
 														"type": "boolean"
 													},
 													"description": {
+														"description": "Human-readable note about the entry.",
 														"type": "string"
 													}
 												},
@@ -332,12 +378,15 @@
 										"xml",
 										"html",
 										"javascript"
-									]
+									],
+									"description": "Format of the request body."
 								},
 								"content": {
-									"type": "string"
+									"type": "string",
+									"description": "Raw body, as text."
 								},
 								"$type": {
+									"description": "JSON Schema for the body, either a type name such as `object` or a serialized schema object.",
 									"type": "string"
 								}
 							},
@@ -352,16 +401,19 @@
 							"properties": {
 								"type": {
 									"type": "string",
-									"const": "file"
+									"const": "file",
+									"description": "Format of the request body."
 								},
 								"content": {
 									"type": "object",
 									"properties": {
 										"src": {
+											"description": "Path to the file sent as the body.",
 											"type": "string"
 										}
 									},
-									"additionalProperties": false
+									"additionalProperties": false,
+									"description": "File sent as the body."
 								}
 							},
 							"required": [
@@ -375,18 +427,22 @@
 							"properties": {
 								"type": {
 									"type": "string",
-									"const": "graphql"
+									"const": "graphql",
+									"description": "Format of the request body."
 								},
 								"content": {
 									"type": "object",
 									"properties": {
 										"query": {
-											"type": "string"
+											"type": "string",
+											"description": "GraphQL document holding the operations to send."
 										},
 										"variables": {
+											"description": "Variables for the operation, as a JSON object.",
 											"type": "string"
 										},
 										"operationName": {
+											"description": "Operation to run, for a query document that defines several.",
 											"oneOf": [
 												{
 													"type": "string"
@@ -400,7 +456,8 @@
 									"required": [
 										"query"
 									],
-									"additionalProperties": false
+									"additionalProperties": false,
+									"description": "GraphQL payload sent as the body."
 								}
 							},
 							"required": [
@@ -412,22 +469,27 @@
 					]
 				},
 				"auth": {
+					"description": "Credentials applied to the request.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"id": {
+									"description": "Identifier of the credential set.",
 									"type": "string"
 								},
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"type": {
 									"type": "string",
-									"const": "noauth"
+									"const": "noauth",
+									"description": "No authorization."
 								}
 							},
 							"required": [
@@ -439,12 +501,15 @@
 							"type": "object",
 							"properties": {
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"credentials": {
+									"description": "Credential fields for the auth type, as key-value pairs.",
 									"oneOf": [
 										{
 											"type": "array",
@@ -452,23 +517,28 @@
 												"type": "object",
 												"properties": {
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the credential field."
 													},
-													"value": {}
+													"value": {
+														"description": "Value of the credential field."
+													}
 												},
 												"required": [
 													"key",
 													"value"
 												],
 												"additionalProperties": false
-											}
+											},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										},
 										{
 											"type": "object",
 											"propertyNames": {
 												"type": "string"
 											},
-											"additionalProperties": {}
+											"additionalProperties": {},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										}
 									]
 								},
@@ -490,7 +560,8 @@
 										"azure",
 										"sasl",
 										"inherit"
-									]
+									],
+									"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 								}
 							},
 							"required": [
@@ -501,17 +572,21 @@
 					]
 				},
 				"scripts": {
+					"description": "Scripts that run on events in the request execution lifecycle.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"type": {
-								"type": "string"
+								"type": "string",
+								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
-								"type": "string"
+								"type": "string",
+								"description": "Source of the script."
 							},
 							"language": {
+								"description": "Language the script is written in.",
 								"type": "string",
 								"enum": [
 									"text/javascript"
@@ -526,14 +601,16 @@
 									"type": "object",
 									"properties": {
 										"id": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the package."
 										}
 									},
 									"required": [
 										"id"
 									],
 									"additionalProperties": false
-								}
+								},
+								"description": "Package Library packages the script imports, keyed by the name it imports them under."
 							},
 							"requests": {
 								"type": "object",
@@ -544,16 +621,19 @@
 									"type": "object",
 									"properties": {
 										"workspace": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the workspace."
 										},
 										"collection": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the collection."
 										},
 										"location": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Path to the request, from the collection root."
 										}
 									},
 									"required": [
@@ -562,7 +642,8 @@
 										"location"
 									],
 									"additionalProperties": false
-								}
+								},
+								"description": "Collection requests the script sends, keyed by the name it references them under."
 							}
 						},
 						"required": [
@@ -573,9 +654,11 @@
 					}
 				},
 				"settings": {
+					"description": "Transport settings for the request.",
 					"type": "object",
 					"properties": {
 						"protocolVersion": {
+							"description": "HTTP version used for the request.",
 							"type": "string",
 							"enum": [
 								"auto",
@@ -584,39 +667,51 @@
 							]
 						},
 						"strictSSL": {
+							"description": "Whether the server certificate is verified.",
 							"type": "boolean"
 						},
 						"followRedirects": {
+							"description": "Whether redirect responses are followed.",
 							"type": "boolean"
 						},
 						"maxRedirects": {
+							"description": "How many redirects are followed before giving up.",
 							"type": "number"
 						},
 						"followOriginalHttpMethod": {
+							"description": "Whether a redirect keeps the original method instead of switching to GET.",
 							"type": "boolean"
 						},
 						"followAuthorizationHeader": {
+							"description": "Whether the Authorization header is kept when a redirect changes host.",
 							"type": "boolean"
 						},
 						"removeRefererHeaderOnRedirect": {
+							"description": "Whether the Referer header is dropped when following a redirect.",
 							"type": "boolean"
 						},
 						"insecureHTTPParser": {
+							"description": "Whether responses that violate the HTTP spec are accepted.",
 							"type": "boolean"
 						},
 						"disableUrlEncoding": {
+							"description": "Whether the URL is sent as authored, without encoding.",
 							"type": "boolean"
 						},
 						"disableCookies": {
+							"description": "Whether the cookie jar is bypassed for the request.",
 							"type": "boolean"
 						},
 						"maxResponseSize": {
+							"description": "Largest response accepted, in bytes.",
 							"type": "number"
 						},
 						"maxHeaderSize": {
+							"description": "Largest response header block accepted, in bytes.",
 							"type": "number"
 						},
 						"disabledSystemHeaders": {
+							"description": "Headers Postman adds by default that are suppressed.",
 							"type": "array",
 							"items": {
 								"type": "string",
@@ -637,9 +732,11 @@
 							}
 						},
 						"tlsPreferServerCiphers": {
+							"description": "Whether the server cipher order wins over the client order.",
 							"type": "boolean"
 						},
 						"tlsDisabledProtocols": {
+							"description": "TLS versions the handshake refuses.",
 							"type": "array",
 							"items": {
 								"type": "string",
@@ -652,6 +749,7 @@
 							}
 						},
 						"tlsCipherSelection": {
+							"description": "Ciphers offered in the handshake, in order of preference.",
 							"type": "array",
 							"items": {
 								"type": "string"
@@ -661,9 +759,11 @@
 					"additionalProperties": false
 				},
 				"examples": {
+					"description": "Path to the examples directory.",
 					"type": "string"
 				},
 				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 					"type": "number"
 				}
 			},
@@ -676,24 +776,31 @@
 			"type": "object",
 			"properties": {
 				"id": {
+					"description": "Identifier of the item.",
 					"type": "string"
 				},
 				"name": {
+					"description": "Display name of the item.",
 					"type": "string"
 				},
 				"description": {
+					"description": "Markdown documentation.",
 					"type": "string"
 				},
 				"url": {
+					"description": "URL of the GraphQL endpoint.",
 					"type": "string"
 				},
 				"query": {
+					"description": "GraphQL document holding the operations to send.",
 					"type": "string"
 				},
 				"variables": {
+					"description": "Variables for the operation, as a JSON object.",
 					"type": "string"
 				},
 				"headers": {
+					"description": "Headers sent with the request.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -701,15 +808,19 @@
 								"type": "object",
 								"properties": {
 									"key": {
-										"type": "string"
+										"type": "string",
+										"description": "Name of the entry."
 									},
 									"value": {
-										"type": "string"
+										"type": "string",
+										"description": "Value of the entry."
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									}
 								},
@@ -732,9 +843,11 @@
 					]
 				},
 				"settings": {
+					"description": "Transport settings for the request.",
 					"type": "object",
 					"properties": {
 						"disabledSystemHeaders": {
+							"description": "Headers Postman adds by default that are suppressed.",
 							"type": "array",
 							"items": {
 								"type": "string"
@@ -744,22 +857,27 @@
 					"additionalProperties": false
 				},
 				"auth": {
+					"description": "Credentials applied to the request.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"id": {
+									"description": "Identifier of the credential set.",
 									"type": "string"
 								},
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"type": {
 									"type": "string",
-									"const": "noauth"
+									"const": "noauth",
+									"description": "No authorization."
 								}
 							},
 							"required": [
@@ -771,12 +889,15 @@
 							"type": "object",
 							"properties": {
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"credentials": {
+									"description": "Credential fields for the auth type, as key-value pairs.",
 									"oneOf": [
 										{
 											"type": "array",
@@ -784,23 +905,28 @@
 												"type": "object",
 												"properties": {
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the credential field."
 													},
-													"value": {}
+													"value": {
+														"description": "Value of the credential field."
+													}
 												},
 												"required": [
 													"key",
 													"value"
 												],
 												"additionalProperties": false
-											}
+											},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										},
 										{
 											"type": "object",
 											"propertyNames": {
 												"type": "string"
 											},
-											"additionalProperties": {}
+											"additionalProperties": {},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										}
 									]
 								},
@@ -822,7 +948,8 @@
 										"azure",
 										"sasl",
 										"inherit"
-									]
+									],
+									"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 								}
 							},
 							"required": [
@@ -833,13 +960,15 @@
 					]
 				},
 				"schema": {
+					"description": "Source of the GraphQL schema used for validation.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "none"
+									"const": "none",
+									"description": "Where the schema is loaded from."
 								}
 							},
 							"required": [
@@ -852,7 +981,8 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "auto"
+									"const": "auto",
+									"description": "Where the schema is loaded from."
 								}
 							},
 							"required": [
@@ -865,10 +995,12 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "file"
+									"const": "file",
+									"description": "Where the schema is loaded from."
 								},
 								"location": {
-									"type": "string"
+									"type": "string",
+									"description": "Path to the schema file, relative to the working directory."
 								}
 							},
 							"required": [
@@ -882,15 +1014,19 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "api"
+									"const": "api",
+									"description": "Where the schema is loaded from."
 								},
 								"apiId": {
-									"type": "string"
+									"type": "string",
+									"description": "Identifier of the Postman API."
 								},
 								"versionId": {
-									"type": "string"
+									"type": "string",
+									"description": "Identifier of the API version the schema belongs to."
 								},
 								"releaseId": {
+									"description": "Identifier of the release to pin the schema to. Defaults to the latest.",
 									"type": "string"
 								}
 							},
@@ -906,10 +1042,12 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "specification"
+									"const": "specification",
+									"description": "Where the schema is loaded from."
 								},
 								"specificationId": {
-									"type": "string"
+									"type": "string",
+									"description": "Identifier of the Postman specification."
 								}
 							},
 							"required": [
@@ -923,12 +1061,15 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "url"
+									"const": "url",
+									"description": "Where the schema is loaded from."
 								},
 								"url": {
-									"type": "string"
+									"type": "string",
+									"description": "URL the schema is fetched from."
 								},
 								"auth": {
+									"description": "Credentials used to fetch the schema.",
 									"oneOf": [
 										{
 											"oneOf": [
@@ -936,17 +1077,21 @@
 													"type": "object",
 													"properties": {
 														"id": {
+															"description": "Identifier of the credential set.",
 															"type": "string"
 														},
 														"name": {
+															"description": "Display name of the credential set.",
 															"type": "string"
 														},
 														"description": {
+															"description": "Human-readable note about the credential set.",
 															"type": "string"
 														},
 														"type": {
 															"type": "string",
-															"const": "noauth"
+															"const": "noauth",
+															"description": "No authorization."
 														}
 													},
 													"required": [
@@ -958,12 +1103,15 @@
 													"type": "object",
 													"properties": {
 														"name": {
+															"description": "Display name of the credential set.",
 															"type": "string"
 														},
 														"description": {
+															"description": "Human-readable note about the credential set.",
 															"type": "string"
 														},
 														"credentials": {
+															"description": "Credential fields for the auth type, as key-value pairs.",
 															"oneOf": [
 																{
 																	"type": "array",
@@ -971,23 +1119,28 @@
 																		"type": "object",
 																		"properties": {
 																			"key": {
-																				"type": "string"
+																				"type": "string",
+																				"description": "Name of the credential field."
 																			},
-																			"value": {}
+																			"value": {
+																				"description": "Value of the credential field."
+																			}
 																		},
 																		"required": [
 																			"key",
 																			"value"
 																		],
 																		"additionalProperties": false
-																	}
+																	},
+																	"description": "Credential fields for the auth type, as key-value pairs."
 																},
 																{
 																	"type": "object",
 																	"propertyNames": {
 																		"type": "string"
 																	},
-																	"additionalProperties": {}
+																	"additionalProperties": {},
+																	"description": "Credential fields for the auth type, as key-value pairs."
 																}
 															]
 														},
@@ -1009,7 +1162,8 @@
 																"azure",
 																"sasl",
 																"inherit"
-															]
+															],
+															"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 														}
 													},
 													"required": [
@@ -1027,15 +1181,19 @@
 														"type": "object",
 														"properties": {
 															"id": {
-																"type": "string"
+																"type": "string",
+																"description": "Identifier of the credential set."
 															},
 															"name": {
-																"type": "string"
+																"type": "string",
+																"description": "Display name of the credential set."
 															},
 															"description": {
+																"description": "Human-readable note about the credential set.",
 																"type": "string"
 															},
 															"rules": {
+																"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																"oneOf": [
 																	{
 																		"type": "array",
@@ -1046,10 +1204,12 @@
 																					"type": "string",
 																					"enum": [
 																						"url"
-																					]
+																					],
+																					"description": "Property the rule matches on."
 																				},
 																				"value": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Value the property has to match."
 																				}
 																			},
 																			"required": [
@@ -1057,25 +1217,29 @@
 																				"value"
 																			],
 																			"additionalProperties": false
-																		}
+																		},
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	},
 																	{
 																		"type": "object",
 																		"properties": {
 																			"url": {
-																				"type": "string"
+																				"type": "string",
+																				"description": "URL pattern the credential set matches."
 																			}
 																		},
 																		"required": [
 																			"url"
 																		],
-																		"additionalProperties": false
+																		"additionalProperties": false,
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	}
 																]
 															},
 															"type": {
 																"type": "string",
-																"const": "noauth"
+																"const": "noauth",
+																"description": "No authorization."
 															}
 														},
 														"required": [
@@ -1089,15 +1253,19 @@
 														"type": "object",
 														"properties": {
 															"id": {
-																"type": "string"
+																"type": "string",
+																"description": "Identifier of the credential set."
 															},
 															"name": {
-																"type": "string"
+																"type": "string",
+																"description": "Display name of the credential set."
 															},
 															"description": {
+																"description": "Human-readable note about the credential set.",
 																"type": "string"
 															},
 															"rules": {
+																"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																"oneOf": [
 																	{
 																		"type": "array",
@@ -1108,10 +1276,12 @@
 																					"type": "string",
 																					"enum": [
 																						"url"
-																					]
+																					],
+																					"description": "Property the rule matches on."
 																				},
 																				"value": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Value the property has to match."
 																				}
 																			},
 																			"required": [
@@ -1119,23 +1289,27 @@
 																				"value"
 																			],
 																			"additionalProperties": false
-																		}
+																		},
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	},
 																	{
 																		"type": "object",
 																		"properties": {
 																			"url": {
-																				"type": "string"
+																				"type": "string",
+																				"description": "URL pattern the credential set matches."
 																			}
 																		},
 																		"required": [
 																			"url"
 																		],
-																		"additionalProperties": false
+																		"additionalProperties": false,
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	}
 																]
 															},
 															"credentials": {
+																"description": "Credential fields for the auth type, as key-value pairs.",
 																"oneOf": [
 																	{
 																		"type": "array",
@@ -1143,23 +1317,28 @@
 																			"type": "object",
 																			"properties": {
 																				"key": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Name of the credential field."
 																				},
-																				"value": {}
+																				"value": {
+																					"description": "Value of the credential field."
+																				}
 																			},
 																			"required": [
 																				"key",
 																				"value"
 																			],
 																			"additionalProperties": false
-																		}
+																		},
+																		"description": "Credential fields for the auth type, as key-value pairs."
 																	},
 																	{
 																		"type": "object",
 																		"propertyNames": {
 																			"type": "string"
 																		},
-																		"additionalProperties": {}
+																		"additionalProperties": {},
+																		"description": "Credential fields for the auth type, as key-value pairs."
 																	}
 																]
 															},
@@ -1180,7 +1359,8 @@
 																	"asap",
 																	"azure",
 																	"sasl"
-																]
+																],
+																"description": "Auth scheme to apply."
 															}
 														},
 														"required": [
@@ -1205,17 +1385,21 @@
 					]
 				},
 				"scripts": {
+					"description": "Scripts that run on events in the request execution lifecycle.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"type": {
-								"type": "string"
+								"type": "string",
+								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
-								"type": "string"
+								"type": "string",
+								"description": "Source of the script."
 							},
 							"language": {
+								"description": "Language the script is written in.",
 								"type": "string",
 								"enum": [
 									"text/javascript"
@@ -1230,14 +1414,16 @@
 									"type": "object",
 									"properties": {
 										"id": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the package."
 										}
 									},
 									"required": [
 										"id"
 									],
 									"additionalProperties": false
-								}
+								},
+								"description": "Package Library packages the script imports, keyed by the name it imports them under."
 							},
 							"requests": {
 								"type": "object",
@@ -1248,16 +1434,19 @@
 									"type": "object",
 									"properties": {
 										"workspace": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the workspace."
 										},
 										"collection": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the collection."
 										},
 										"location": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Path to the request, from the collection root."
 										}
 									},
 									"required": [
@@ -1266,7 +1455,8 @@
 										"location"
 									],
 									"additionalProperties": false
-								}
+								},
+								"description": "Collection requests the script sends, keyed by the name it references them under."
 							}
 						},
 						"required": [
@@ -1277,14 +1467,17 @@
 					}
 				},
 				"examples": {
+					"description": "Path to the examples directory.",
 					"type": "string"
 				},
 				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 					"type": "number"
 				},
 				"$kind": {
 					"type": "string",
-					"const": "graphql-request"
+					"const": "graphql-request",
+					"description": "Type identifier for the request file."
 				}
 			},
 			"required": [
@@ -1296,33 +1489,42 @@
 			"type": "object",
 			"properties": {
 				"id": {
+					"description": "Identifier of the item.",
 					"type": "string"
 				},
 				"name": {
+					"description": "Display name of the item.",
 					"type": "string"
 				},
 				"description": {
+					"description": "Markdown documentation.",
 					"type": "string"
 				},
 				"url": {
+					"description": "Host and port of the gRPC server.",
 					"type": "string"
 				},
 				"methodPath": {
+					"description": "Fully qualified method to invoke, as `package.Service/Method`.",
 					"type": "string"
 				},
 				"methodDescriptor": {
+					"description": "Serialized descriptor of the method, for calls made without a schema.",
 					"type": "string"
 				},
 				"message": {
+					"description": "Message sent when the call is invoked.",
 					"type": "object",
 					"properties": {
 						"content": {
+							"description": "Message body, as JSON.",
 							"type": "string"
 						}
 					},
 					"additionalProperties": false
 				},
 				"metadata": {
+					"description": "Metadata sent with the call.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -1330,15 +1532,19 @@
 								"type": "object",
 								"properties": {
 									"key": {
-										"type": "string"
+										"type": "string",
+										"description": "Name of the entry."
 									},
 									"value": {
-										"type": "string"
+										"type": "string",
+										"description": "Value of the entry."
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									}
 								},
@@ -1361,46 +1567,58 @@
 					]
 				},
 				"settings": {
+					"description": "Transport settings for the call.",
 					"type": "object",
 					"properties": {
 						"secureConnection": {
+							"description": "Whether the connection uses TLS.",
 							"type": "boolean"
 						},
 						"strictSSL": {
+							"description": "Whether the server certificate is verified.",
 							"type": "boolean"
 						},
 						"serverNameOverride": {
+							"description": "Server name checked against the certificate.",
 							"type": "string"
 						},
 						"maxResponseMessageSize": {
+							"description": "Largest response message accepted, in bytes.",
 							"type": "number"
 						},
 						"includeDefaultFields": {
+							"description": "Whether fields left at their default are kept in the response.",
 							"type": "boolean"
 						},
 						"connectionTimeout": {
+							"description": "How long to wait for the connection, in milliseconds.",
 							"type": "number"
 						}
 					},
 					"additionalProperties": false
 				},
 				"auth": {
+					"description": "Credentials applied to the call.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"id": {
+									"description": "Identifier of the credential set.",
 									"type": "string"
 								},
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"type": {
 									"type": "string",
-									"const": "noauth"
+									"const": "noauth",
+									"description": "No authorization."
 								}
 							},
 							"required": [
@@ -1412,12 +1630,15 @@
 							"type": "object",
 							"properties": {
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"credentials": {
+									"description": "Credential fields for the auth type, as key-value pairs.",
 									"oneOf": [
 										{
 											"type": "array",
@@ -1425,23 +1646,28 @@
 												"type": "object",
 												"properties": {
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the credential field."
 													},
-													"value": {}
+													"value": {
+														"description": "Value of the credential field."
+													}
 												},
 												"required": [
 													"key",
 													"value"
 												],
 												"additionalProperties": false
-											}
+											},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										},
 										{
 											"type": "object",
 											"propertyNames": {
 												"type": "string"
 											},
-											"additionalProperties": {}
+											"additionalProperties": {},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										}
 									]
 								},
@@ -1463,7 +1689,8 @@
 										"azure",
 										"sasl",
 										"inherit"
-									]
+									],
+									"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 								}
 							},
 							"required": [
@@ -1474,13 +1701,15 @@
 					]
 				},
 				"schema": {
+					"description": "Source of the protobuf definition the call is made against.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "none"
+									"const": "none",
+									"description": "Where the schema is loaded from."
 								}
 							},
 							"required": [
@@ -1493,7 +1722,8 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "auto"
+									"const": "auto",
+									"description": "Where the schema is loaded from."
 								}
 							},
 							"required": [
@@ -1506,10 +1736,12 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "file"
+									"const": "file",
+									"description": "Where the schema is loaded from."
 								},
 								"location": {
-									"type": "string"
+									"type": "string",
+									"description": "Path to the schema file, relative to the working directory."
 								}
 							},
 							"required": [
@@ -1523,15 +1755,19 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "api"
+									"const": "api",
+									"description": "Where the schema is loaded from."
 								},
 								"apiId": {
-									"type": "string"
+									"type": "string",
+									"description": "Identifier of the Postman API."
 								},
 								"versionId": {
-									"type": "string"
+									"type": "string",
+									"description": "Identifier of the API version the schema belongs to."
 								},
 								"releaseId": {
+									"description": "Identifier of the release to pin the schema to. Defaults to the latest.",
 									"type": "string"
 								}
 							},
@@ -1547,10 +1783,12 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "specification"
+									"const": "specification",
+									"description": "Where the schema is loaded from."
 								},
 								"specificationId": {
-									"type": "string"
+									"type": "string",
+									"description": "Identifier of the Postman specification."
 								}
 							},
 							"required": [
@@ -1564,12 +1802,15 @@
 							"properties": {
 								"source": {
 									"type": "string",
-									"const": "url"
+									"const": "url",
+									"description": "Where the schema is loaded from."
 								},
 								"url": {
-									"type": "string"
+									"type": "string",
+									"description": "URL the schema is fetched from."
 								},
 								"auth": {
+									"description": "Credentials used to fetch the schema.",
 									"oneOf": [
 										{
 											"oneOf": [
@@ -1577,17 +1818,21 @@
 													"type": "object",
 													"properties": {
 														"id": {
+															"description": "Identifier of the credential set.",
 															"type": "string"
 														},
 														"name": {
+															"description": "Display name of the credential set.",
 															"type": "string"
 														},
 														"description": {
+															"description": "Human-readable note about the credential set.",
 															"type": "string"
 														},
 														"type": {
 															"type": "string",
-															"const": "noauth"
+															"const": "noauth",
+															"description": "No authorization."
 														}
 													},
 													"required": [
@@ -1599,12 +1844,15 @@
 													"type": "object",
 													"properties": {
 														"name": {
+															"description": "Display name of the credential set.",
 															"type": "string"
 														},
 														"description": {
+															"description": "Human-readable note about the credential set.",
 															"type": "string"
 														},
 														"credentials": {
+															"description": "Credential fields for the auth type, as key-value pairs.",
 															"oneOf": [
 																{
 																	"type": "array",
@@ -1612,23 +1860,28 @@
 																		"type": "object",
 																		"properties": {
 																			"key": {
-																				"type": "string"
+																				"type": "string",
+																				"description": "Name of the credential field."
 																			},
-																			"value": {}
+																			"value": {
+																				"description": "Value of the credential field."
+																			}
 																		},
 																		"required": [
 																			"key",
 																			"value"
 																		],
 																		"additionalProperties": false
-																	}
+																	},
+																	"description": "Credential fields for the auth type, as key-value pairs."
 																},
 																{
 																	"type": "object",
 																	"propertyNames": {
 																		"type": "string"
 																	},
-																	"additionalProperties": {}
+																	"additionalProperties": {},
+																	"description": "Credential fields for the auth type, as key-value pairs."
 																}
 															]
 														},
@@ -1650,7 +1903,8 @@
 																"azure",
 																"sasl",
 																"inherit"
-															]
+															],
+															"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 														}
 													},
 													"required": [
@@ -1668,15 +1922,19 @@
 														"type": "object",
 														"properties": {
 															"id": {
-																"type": "string"
+																"type": "string",
+																"description": "Identifier of the credential set."
 															},
 															"name": {
-																"type": "string"
+																"type": "string",
+																"description": "Display name of the credential set."
 															},
 															"description": {
+																"description": "Human-readable note about the credential set.",
 																"type": "string"
 															},
 															"rules": {
+																"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																"oneOf": [
 																	{
 																		"type": "array",
@@ -1687,10 +1945,12 @@
 																					"type": "string",
 																					"enum": [
 																						"url"
-																					]
+																					],
+																					"description": "Property the rule matches on."
 																				},
 																				"value": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Value the property has to match."
 																				}
 																			},
 																			"required": [
@@ -1698,25 +1958,29 @@
 																				"value"
 																			],
 																			"additionalProperties": false
-																		}
+																		},
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	},
 																	{
 																		"type": "object",
 																		"properties": {
 																			"url": {
-																				"type": "string"
+																				"type": "string",
+																				"description": "URL pattern the credential set matches."
 																			}
 																		},
 																		"required": [
 																			"url"
 																		],
-																		"additionalProperties": false
+																		"additionalProperties": false,
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	}
 																]
 															},
 															"type": {
 																"type": "string",
-																"const": "noauth"
+																"const": "noauth",
+																"description": "No authorization."
 															}
 														},
 														"required": [
@@ -1730,15 +1994,19 @@
 														"type": "object",
 														"properties": {
 															"id": {
-																"type": "string"
+																"type": "string",
+																"description": "Identifier of the credential set."
 															},
 															"name": {
-																"type": "string"
+																"type": "string",
+																"description": "Display name of the credential set."
 															},
 															"description": {
+																"description": "Human-readable note about the credential set.",
 																"type": "string"
 															},
 															"rules": {
+																"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																"oneOf": [
 																	{
 																		"type": "array",
@@ -1749,10 +2017,12 @@
 																					"type": "string",
 																					"enum": [
 																						"url"
-																					]
+																					],
+																					"description": "Property the rule matches on."
 																				},
 																				"value": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Value the property has to match."
 																				}
 																			},
 																			"required": [
@@ -1760,23 +2030,27 @@
 																				"value"
 																			],
 																			"additionalProperties": false
-																		}
+																		},
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	},
 																	{
 																		"type": "object",
 																		"properties": {
 																			"url": {
-																				"type": "string"
+																				"type": "string",
+																				"description": "URL pattern the credential set matches."
 																			}
 																		},
 																		"required": [
 																			"url"
 																		],
-																		"additionalProperties": false
+																		"additionalProperties": false,
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																	}
 																]
 															},
 															"credentials": {
+																"description": "Credential fields for the auth type, as key-value pairs.",
 																"oneOf": [
 																	{
 																		"type": "array",
@@ -1784,23 +2058,28 @@
 																			"type": "object",
 																			"properties": {
 																				"key": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Name of the credential field."
 																				},
-																				"value": {}
+																				"value": {
+																					"description": "Value of the credential field."
+																				}
 																			},
 																			"required": [
 																				"key",
 																				"value"
 																			],
 																			"additionalProperties": false
-																		}
+																		},
+																		"description": "Credential fields for the auth type, as key-value pairs."
 																	},
 																	{
 																		"type": "object",
 																		"propertyNames": {
 																			"type": "string"
 																		},
-																		"additionalProperties": {}
+																		"additionalProperties": {},
+																		"description": "Credential fields for the auth type, as key-value pairs."
 																	}
 																]
 															},
@@ -1821,7 +2100,8 @@
 																	"asap",
 																	"azure",
 																	"sasl"
-																]
+																],
+																"description": "Auth scheme to apply."
 															}
 														},
 														"required": [
@@ -1846,17 +2126,21 @@
 					]
 				},
 				"scripts": {
+					"description": "Scripts that run on events in the request execution lifecycle.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"type": {
-								"type": "string"
+								"type": "string",
+								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
-								"type": "string"
+								"type": "string",
+								"description": "Source of the script."
 							},
 							"language": {
+								"description": "Language the script is written in.",
 								"type": "string",
 								"enum": [
 									"text/javascript"
@@ -1871,14 +2155,16 @@
 									"type": "object",
 									"properties": {
 										"id": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the package."
 										}
 									},
 									"required": [
 										"id"
 									],
 									"additionalProperties": false
-								}
+								},
+								"description": "Package Library packages the script imports, keyed by the name it imports them under."
 							},
 							"requests": {
 								"type": "object",
@@ -1889,16 +2175,19 @@
 									"type": "object",
 									"properties": {
 										"workspace": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the workspace."
 										},
 										"collection": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the collection."
 										},
 										"location": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Path to the request, from the collection root."
 										}
 									},
 									"required": [
@@ -1907,7 +2196,8 @@
 										"location"
 									],
 									"additionalProperties": false
-								}
+								},
+								"description": "Collection requests the script sends, keyed by the name it references them under."
 							}
 						},
 						"required": [
@@ -1918,14 +2208,17 @@
 					}
 				},
 				"examples": {
+					"description": "Path to the examples directory.",
 					"type": "string"
 				},
 				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 					"type": "number"
 				},
 				"$kind": {
 					"type": "string",
-					"const": "grpc-request"
+					"const": "grpc-request",
+					"description": "Type identifier for the request file."
 				}
 			},
 			"required": [
@@ -1937,22 +2230,28 @@
 			"type": "object",
 			"properties": {
 				"id": {
+					"description": "Identifier of the item.",
 					"type": "string"
 				},
 				"name": {
+					"description": "Display name of the item.",
 					"type": "string"
 				},
 				"description": {
+					"description": "Markdown documentation.",
 					"type": "string"
 				},
 				"$kind": {
 					"type": "string",
-					"const": "websocket-request"
+					"const": "websocket-request",
+					"description": "Type identifier for the request file."
 				},
 				"url": {
+					"description": "URL of the WebSocket endpoint.",
 					"type": "string"
 				},
 				"headers": {
+					"description": "Headers sent with the handshake request.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -1960,15 +2259,19 @@
 								"type": "object",
 								"properties": {
 									"key": {
-										"type": "string"
+										"type": "string",
+										"description": "Name of the entry."
 									},
 									"value": {
-										"type": "string"
+										"type": "string",
+										"description": "Value of the entry."
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									}
 								},
@@ -1991,6 +2294,7 @@
 					]
 				},
 				"queryParams": {
+					"description": "Parameters appended to the URL query string.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -1998,6 +2302,7 @@
 								"type": "object",
 								"properties": {
 									"key": {
+										"description": "Name of the entry.",
 										"oneOf": [
 											{
 												"type": "string"
@@ -2008,6 +2313,7 @@
 										]
 									},
 									"value": {
+										"description": "Value of the entry.",
 										"oneOf": [
 											{
 												"type": "string"
@@ -2018,9 +2324,11 @@
 										]
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									}
 								},
@@ -2046,41 +2354,50 @@
 					]
 				},
 				"settings": {
+					"description": "Transport settings for the connection.",
 					"type": "object",
 					"properties": {
 						"handshakeTimeout": {
+							"description": "How long to wait for the handshake, in milliseconds.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"retryCount": {
+							"description": "How many times to retry a failed connection.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"maxPayload": {
+							"description": "Largest message accepted, in bytes.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"retryDelay": {
+							"description": "How long to wait between retries, in milliseconds.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"strictSSL": {
+							"description": "Whether the server certificate is verified.",
 							"type": "boolean"
 						}
 					},
 					"additionalProperties": false
 				},
 				"examples": {
+					"description": "Path to the examples directory.",
 					"type": "string"
 				},
 				"messages": {
+					"description": "Path to the messages directory.",
 					"type": "string"
 				},
 				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 					"type": "number"
 				}
 			},
@@ -2093,22 +2410,28 @@
 			"type": "object",
 			"properties": {
 				"id": {
+					"description": "Identifier of the item.",
 					"type": "string"
 				},
 				"name": {
+					"description": "Display name of the item.",
 					"type": "string"
 				},
 				"description": {
+					"description": "Markdown documentation.",
 					"type": "string"
 				},
 				"$kind": {
 					"type": "string",
-					"const": "socket.io-request"
+					"const": "socket.io-request",
+					"description": "Type identifier for the request file."
 				},
 				"url": {
+					"description": "URL of the Socket.IO server.",
 					"type": "string"
 				},
 				"headers": {
+					"description": "Headers sent with the handshake request.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -2116,15 +2439,19 @@
 								"type": "object",
 								"properties": {
 									"key": {
-										"type": "string"
+										"type": "string",
+										"description": "Name of the entry."
 									},
 									"value": {
-										"type": "string"
+										"type": "string",
+										"description": "Value of the entry."
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									}
 								},
@@ -2147,6 +2474,7 @@
 					]
 				},
 				"queryParams": {
+					"description": "Parameters appended to the URL query string.",
 					"oneOf": [
 						{
 							"type": "array",
@@ -2154,6 +2482,7 @@
 								"type": "object",
 								"properties": {
 									"key": {
+										"description": "Name of the entry.",
 										"oneOf": [
 											{
 												"type": "string"
@@ -2164,6 +2493,7 @@
 										]
 									},
 									"value": {
+										"description": "Value of the entry.",
 										"oneOf": [
 											{
 												"type": "string"
@@ -2174,9 +2504,11 @@
 										]
 									},
 									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									}
 								},
@@ -2202,17 +2534,21 @@
 					]
 				},
 				"events": {
+					"description": "Events the client subscribes to.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"name": {
-								"type": "string"
+								"type": "string",
+								"description": "Name of the Socket.IO event."
 							},
 							"description": {
+								"description": "Human-readable note about the event.",
 								"type": "string"
 							},
 							"subscribeOnConnect": {
+								"description": "Whether to listen for the event as soon as the connection opens.",
 								"type": "boolean"
 							}
 						},
@@ -2223,9 +2559,11 @@
 					}
 				},
 				"settings": {
+					"description": "Transport settings for the connection.",
 					"type": "object",
 					"properties": {
 						"version": {
+							"description": "Socket.IO protocol version the client speaks.",
 							"type": "string",
 							"enum": [
 								"2",
@@ -2234,36 +2572,44 @@
 							]
 						},
 						"path": {
+							"description": "Path the Socket.IO server is mounted at.",
 							"type": "string"
 						},
 						"handshakeTimeout": {
+							"description": "How long to wait for the handshake, in milliseconds.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"retryCount": {
+							"description": "How many times to retry a failed connection.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"retryDelay": {
+							"description": "How long to wait between retries, in milliseconds.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"strictSSL": {
+							"description": "Whether the server certificate is verified.",
 							"type": "boolean"
 						}
 					},
 					"additionalProperties": false
 				},
 				"examples": {
+					"description": "Path to the examples directory.",
 					"type": "string"
 				},
 				"messages": {
+					"description": "Path to the messages directory.",
 					"type": "string"
 				},
 				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 					"type": "number"
 				}
 			},
@@ -2276,25 +2622,32 @@
 			"type": "object",
 			"properties": {
 				"id": {
+					"description": "Identifier of the item.",
 					"type": "string"
 				},
 				"name": {
+					"description": "Display name of the item.",
 					"type": "string"
 				},
 				"description": {
+					"description": "Markdown documentation.",
 					"type": "string"
 				},
 				"$kind": {
 					"type": "string",
-					"const": "mqtt-request"
+					"const": "mqtt-request",
+					"description": "Type identifier for the request file."
 				},
 				"url": {
+					"description": "URL of the MQTT broker.",
 					"type": "string"
 				},
 				"clientId": {
+					"description": "Client identifier sent to the broker.",
 					"type": "string"
 				},
 				"version": {
+					"description": "MQTT protocol version, 4 for 3.1.1 or 5 for 5.0.",
 					"oneOf": [
 						{
 							"type": "number",
@@ -2307,14 +2660,17 @@
 					]
 				},
 				"topics": {
+					"description": "Topics the client subscribes to.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"name": {
-								"type": "string"
+								"type": "string",
+								"description": "Topic filter, which may contain wildcards."
 							},
 							"qos": {
+								"description": "Delivery guarantee requested for the subscription.",
 								"type": "number",
 								"enum": [
 									0,
@@ -2323,23 +2679,29 @@
 								]
 							},
 							"subscribe": {
+								"description": "Whether the client subscribes to the topic on connect.",
 								"type": "boolean"
 							},
 							"description": {
+								"description": "Human-readable note about the topic.",
 								"type": "string"
 							},
 							"settings": {
+								"description": "MQTT 5 subscription options for the topic.",
 								"oneOf": [
 									{
 										"type": "object",
 										"properties": {
 											"noLocal": {
+												"description": "Whether the broker withholds messages this client published.",
 												"type": "boolean"
 											},
 											"retainAsPublished": {
+												"description": "Whether forwarded messages keep the retain flag they were published with.",
 												"type": "boolean"
 											},
 											"retainHandling": {
+												"description": "When the broker sends retained messages for the subscription.",
 												"type": "number",
 												"enum": [
 													0,
@@ -2348,6 +2710,7 @@
 												]
 											},
 											"subscriptionIdentifier": {
+												"description": "Identifier the broker echoes on messages matching the subscription.",
 												"type": "integer",
 												"minimum": -9007199254740991,
 												"maximum": 9007199254740991
@@ -2362,6 +2725,7 @@
 								]
 							},
 							"userProperties": {
+								"description": "Custom key-value properties sent with the subscription.",
 								"oneOf": [
 									{
 										"type": "array",
@@ -2369,10 +2733,12 @@
 											"type": "object",
 											"properties": {
 												"key": {
-													"type": "string"
+													"type": "string",
+													"description": "Name of the entry."
 												},
 												"value": {
-													"type": "string"
+													"type": "string",
+													"description": "Value of the entry."
 												}
 											},
 											"required": [
@@ -2401,15 +2767,19 @@
 					}
 				},
 				"lastWill": {
+					"description": "Message the broker publishes if the client disconnects unexpectedly.",
 					"type": "object",
 					"properties": {
 						"payload": {
+							"description": "Payload of the will message.",
 							"type": "string"
 						},
 						"topic": {
+							"description": "Topic the will message is published to.",
 							"type": "string"
 						},
 						"qos": {
+							"description": "Delivery guarantee for the will message.",
 							"type": "number",
 							"enum": [
 								0,
@@ -2418,9 +2788,11 @@
 							]
 						},
 						"retain": {
+							"description": "Whether the broker retains the will message for later subscribers.",
 							"type": "boolean"
 						},
 						"type": {
+							"description": "How the payload is encoded.",
 							"type": "string",
 							"enum": [
 								"text",
@@ -2430,31 +2802,39 @@
 							]
 						},
 						"properties": {
+							"description": "MQTT 5 properties sent with the will message.",
 							"type": "object",
 							"properties": {
 								"payloadFormatIndicator": {
+									"description": "Whether the payload is UTF-8 text rather than bytes.",
 									"type": "boolean"
 								},
 								"messageExpiryInterval": {
+									"description": "How long the broker keeps the message, in seconds.",
 									"type": "integer",
 									"minimum": 0,
 									"maximum": 9007199254740991
 								},
 								"willDelayInterval": {
+									"description": "How long the broker waits before publishing the will, in seconds.",
 									"type": "integer",
 									"minimum": 0,
 									"maximum": 9007199254740991
 								},
 								"responseTopic": {
+									"description": "Topic a reply to the message is sent to.",
 									"type": "string"
 								},
 								"correlationData": {
+									"description": "Opaque value that ties a reply back to this message.",
 									"type": "string"
 								},
 								"contentType": {
+									"description": "MIME type of the payload.",
 									"type": "string"
 								},
 								"userProperties": {
+									"description": "Custom key-value properties sent with the message.",
 									"oneOf": [
 										{
 											"type": "array",
@@ -2462,10 +2842,12 @@
 												"type": "object",
 												"properties": {
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the entry."
 													},
 													"value": {
-														"type": "string"
+														"type": "string",
+														"description": "Value of the entry."
 													}
 												},
 												"required": [
@@ -2493,27 +2875,33 @@
 					"additionalProperties": false
 				},
 				"properties": {
+					"description": "MQTT 5 properties sent with the connect packet.",
 					"type": "object",
 					"properties": {
 						"sessionExpiryInterval": {
+							"description": "How long the broker keeps session state after disconnect, in seconds.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"receiveMaximum": {
+							"description": "How many unacknowledged messages the client accepts at once.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"maximumPacketSize": {
+							"description": "Largest packet the client accepts, in bytes.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"requestResponseInformation": {
+							"description": "Whether the client asks the broker for response topic information.",
 							"type": "boolean"
 						},
 						"userProperties": {
+							"description": "Custom key-value properties sent with the connect packet.",
 							"oneOf": [
 								{
 									"type": "array",
@@ -2521,15 +2909,19 @@
 										"type": "object",
 										"properties": {
 											"key": {
-												"type": "string"
+												"type": "string",
+												"description": "Name of the entry."
 											},
 											"value": {
-												"type": "string"
+												"type": "string",
+												"description": "Value of the entry."
 											},
 											"disabled": {
+												"description": "Whether the entry is excluded from the request.",
 												"type": "boolean"
 											},
 											"description": {
+												"description": "Human-readable note about the entry.",
 												"type": "string"
 											}
 										},
@@ -2555,22 +2947,27 @@
 					"additionalProperties": false
 				},
 				"auth": {
+					"description": "Credentials applied to the connection.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"id": {
+									"description": "Identifier of the credential set.",
 									"type": "string"
 								},
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"type": {
 									"type": "string",
-									"const": "noauth"
+									"const": "noauth",
+									"description": "No authorization."
 								}
 							},
 							"required": [
@@ -2582,12 +2979,15 @@
 							"type": "object",
 							"properties": {
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"credentials": {
+									"description": "Credential fields for the auth type, as key-value pairs.",
 									"oneOf": [
 										{
 											"type": "array",
@@ -2595,23 +2995,28 @@
 												"type": "object",
 												"properties": {
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the credential field."
 													},
-													"value": {}
+													"value": {
+														"description": "Value of the credential field."
+													}
 												},
 												"required": [
 													"key",
 													"value"
 												],
 												"additionalProperties": false
-											}
+											},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										},
 										{
 											"type": "object",
 											"propertyNames": {
 												"type": "string"
 											},
-											"additionalProperties": {}
+											"additionalProperties": {},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										}
 									]
 								},
@@ -2633,7 +3038,8 @@
 										"azure",
 										"sasl",
 										"inherit"
-									]
+									],
+									"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 								}
 							},
 							"required": [
@@ -2644,37 +3050,46 @@
 					]
 				},
 				"settings": {
+					"description": "Transport settings for the connection.",
 					"type": "object",
 					"properties": {
 						"cleanSession": {
+							"description": "Whether the broker discards session state from earlier connections.",
 							"type": "boolean"
 						},
 						"keepAlive": {
+							"description": "Interval between keep-alive pings, in seconds.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"autoReconnect": {
+							"description": "Whether the client reconnects after the connection drops.",
 							"type": "boolean"
 						},
 						"connectionTimeout": {
+							"description": "How long to wait for the connection, in milliseconds.",
 							"type": "integer",
 							"minimum": 0,
 							"maximum": 9007199254740991
 						},
 						"strictSSL": {
+							"description": "Whether the broker certificate is verified.",
 							"type": "boolean"
 						}
 					},
 					"additionalProperties": false
 				},
 				"examples": {
+					"description": "Path to the examples directory.",
 					"type": "string"
 				},
 				"messages": {
+					"description": "Path to the messages directory.",
 					"type": "string"
 				},
 				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 					"type": "number"
 				}
 			},
@@ -2689,38 +3104,48 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "mcp-request"
+							"const": "mcp-request",
+							"description": "Type identifier for the request file."
 						},
 						"message": {
+							"description": "JSON-RPC message sent to the server.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -2732,12 +3157,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -2745,23 +3173,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -2783,7 +3216,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -2794,17 +3228,21 @@
 							]
 						},
 						"scripts": {
+							"description": "Scripts that run on events in the request execution lifecycle.",
 							"type": "array",
 							"items": {
 								"type": "object",
 								"properties": {
 									"type": {
-										"type": "string"
+										"type": "string",
+										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
-										"type": "string"
+										"type": "string",
+										"description": "Source of the script."
 									},
 									"language": {
+										"description": "Language the script is written in.",
 										"type": "string",
 										"enum": [
 											"text/javascript"
@@ -2819,14 +3257,16 @@
 											"type": "object",
 											"properties": {
 												"id": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the package."
 												}
 											},
 											"required": [
 												"id"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Package Library packages the script imports, keyed by the name it imports them under."
 									},
 									"requests": {
 										"type": "object",
@@ -2837,16 +3277,19 @@
 											"type": "object",
 											"properties": {
 												"workspace": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the workspace."
 												},
 												"collection": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the collection."
 												},
 												"location": {
 													"type": "array",
 													"items": {
 														"type": "string"
-													}
+													},
+													"description": "Path to the request, from the collection root."
 												}
 											},
 											"required": [
@@ -2855,7 +3298,8 @@
 												"location"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Collection requests the script sends, keyed by the name it references them under."
 									}
 								},
 								"required": [
@@ -2866,16 +3310,20 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"transport": {
 							"type": "string",
-							"const": "sse"
+							"const": "sse",
+							"description": "How the client connects to the server."
 						},
 						"url": {
+							"description": "URL of the MCP server.",
 							"type": "string"
 						},
 						"headers": {
+							"description": "Headers sent with each request to the server.",
 							"oneOf": [
 								{
 									"type": "array",
@@ -2883,15 +3331,19 @@
 										"type": "object",
 										"properties": {
 											"key": {
-												"type": "string"
+												"type": "string",
+												"description": "Name of the entry."
 											},
 											"value": {
-												"type": "string"
+												"type": "string",
+												"description": "Value of the entry."
 											},
 											"disabled": {
+												"description": "Whether the entry is excluded from the request.",
 												"type": "boolean"
 											},
 											"description": {
+												"description": "Human-readable note about the entry.",
 												"type": "string"
 											}
 										},
@@ -2914,9 +3366,11 @@
 							]
 						},
 						"settings": {
+							"description": "Transport settings for the connection.",
 							"type": "object",
 							"properties": {
 								"version": {
+									"description": "MCP protocol version the client speaks.",
 									"type": "string",
 									"enum": [
 										"auto",
@@ -2925,12 +3379,15 @@
 									]
 								},
 								"strictSSL": {
+									"description": "Whether the server certificate is verified.",
 									"type": "boolean"
 								},
 								"requestTimeout": {
+									"description": "How long to wait for a response, in milliseconds.",
 									"type": "number"
 								},
 								"sessionTimeout": {
+									"description": "How long an idle session is kept open, in milliseconds.",
 									"type": "number"
 								}
 							},
@@ -2947,38 +3404,48 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "mcp-request"
+							"const": "mcp-request",
+							"description": "Type identifier for the request file."
 						},
 						"message": {
+							"description": "JSON-RPC message sent to the server.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -2990,12 +3457,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -3003,23 +3473,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -3041,7 +3516,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -3052,17 +3528,21 @@
 							]
 						},
 						"scripts": {
+							"description": "Scripts that run on events in the request execution lifecycle.",
 							"type": "array",
 							"items": {
 								"type": "object",
 								"properties": {
 									"type": {
-										"type": "string"
+										"type": "string",
+										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
-										"type": "string"
+										"type": "string",
+										"description": "Source of the script."
 									},
 									"language": {
+										"description": "Language the script is written in.",
 										"type": "string",
 										"enum": [
 											"text/javascript"
@@ -3077,14 +3557,16 @@
 											"type": "object",
 											"properties": {
 												"id": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the package."
 												}
 											},
 											"required": [
 												"id"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Package Library packages the script imports, keyed by the name it imports them under."
 									},
 									"requests": {
 										"type": "object",
@@ -3095,16 +3577,19 @@
 											"type": "object",
 											"properties": {
 												"workspace": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the workspace."
 												},
 												"collection": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the collection."
 												},
 												"location": {
 													"type": "array",
 													"items": {
 														"type": "string"
-													}
+													},
+													"description": "Path to the request, from the collection root."
 												}
 											},
 											"required": [
@@ -3113,7 +3598,8 @@
 												"location"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Collection requests the script sends, keyed by the name it references them under."
 									}
 								},
 								"required": [
@@ -3124,16 +3610,20 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"transport": {
 							"type": "string",
-							"const": "stdio"
+							"const": "stdio",
+							"description": "How the client connects to the server."
 						},
 						"command": {
+							"description": "Command that starts the MCP server process.",
 							"type": "string"
 						},
 						"env": {
+							"description": "Environment variables set for the server process.",
 							"oneOf": [
 								{
 									"type": "array",
@@ -3141,15 +3631,19 @@
 										"type": "object",
 										"properties": {
 											"key": {
-												"type": "string"
+												"type": "string",
+												"description": "Name of the entry."
 											},
 											"value": {
-												"type": "string"
+												"type": "string",
+												"description": "Value of the entry."
 											},
 											"disabled": {
+												"description": "Whether the entry is excluded from the request.",
 												"type": "boolean"
 											},
 											"description": {
+												"description": "Human-readable note about the entry.",
 												"type": "string"
 											}
 										},
@@ -3172,9 +3666,11 @@
 							]
 						},
 						"settings": {
+							"description": "Transport settings for the connection.",
 							"type": "object",
 							"properties": {
 								"version": {
+									"description": "MCP protocol version the client speaks.",
 									"type": "string",
 									"enum": [
 										"auto",
@@ -3183,6 +3679,7 @@
 									]
 								},
 								"requestTimeout": {
+									"description": "How long to wait for a response, in milliseconds.",
 									"type": "number"
 								}
 							},
@@ -3201,29 +3698,37 @@
 			"type": "object",
 			"properties": {
 				"id": {
+					"description": "Identifier of the item.",
 					"type": "string"
 				},
 				"name": {
+					"description": "Display name of the item.",
 					"type": "string"
 				},
 				"description": {
+					"description": "Markdown documentation.",
 					"type": "string"
 				},
 				"$kind": {
 					"type": "string",
-					"const": "llm-request"
+					"const": "llm-request",
+					"description": "Type identifier for the request file."
 				},
 				"url": {
+					"description": "URL of the provider endpoint the request is sent to.",
 					"type": "string"
 				},
 				"config": {
+					"description": "Model and provider the request targets.",
 					"type": "object",
 					"properties": {
 						"model": {
-							"type": "string"
+							"type": "string",
+							"description": "Model the request is sent to."
 						},
 						"provider": {
-							"type": "string"
+							"type": "string",
+							"description": "Provider serving the model."
 						}
 					},
 					"required": [
@@ -3233,68 +3738,88 @@
 					"additionalProperties": false
 				},
 				"settings": {
+					"description": "Sampling and execution settings for the request.",
 					"type": "object",
 					"properties": {
 						"temperature": {
+							"description": "How much randomness the model samples with.",
 							"type": "number"
 						},
 						"presencePenalty": {
+							"description": "How strongly the model is pushed toward new topics.",
 							"type": "number"
 						},
 						"frequencyPenalty": {
+							"description": "How strongly the model is pushed away from repeating itself.",
 							"type": "number"
 						},
 						"maxToken": {
+							"description": "Largest completion the model returns, in tokens.",
 							"type": "number"
 						},
 						"streamResponse": {
+							"description": "Whether the completion arrives as a stream.",
 							"type": "boolean"
 						},
 						"responseFormatJSON": {
+							"description": "Whether the model is asked to reply with JSON.",
 							"type": "boolean"
 						},
 						"topP": {
+							"description": "Cumulative probability the model samples within.",
 							"type": "number"
 						},
 						"topK": {
+							"description": "How many of the likeliest tokens the model samples from.",
 							"type": "number"
 						},
 						"repetitionPenalty": {
+							"description": "How strongly repeated tokens are penalized.",
 							"type": "number"
 						},
 						"contextWindow": {
+							"description": "How much context the request is allowed to use, in tokens.",
 							"type": "number"
 						},
 						"seed": {
+							"description": "Seed that makes sampling reproducible.",
 							"type": "number"
 						},
 						"maxSteps": {
+							"description": "How many tool-calling rounds a single run may take.",
 							"type": "number"
 						},
 						"streamTools": {
+							"description": "Whether tool calls are streamed as they are produced.",
 							"type": "boolean"
 						}
 					},
 					"additionalProperties": false
 				},
 				"userPrompts": {
+					"description": "Prompts sent as the user turn.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"id": {
+								"description": "Identifier of the prompt.",
 								"type": "string"
 							},
 							"value": {
+								"description": "Text of the prompt.",
 								"type": "string"
 							},
 							"timestamp": {
+								"description": "Epoch milliseconds the prompt was authored at.",
 								"type": "number"
 							},
 							"active": {
+								"description": "Whether the prompt is sent with the request.",
 								"type": "boolean"
 							},
 							"contentType": {
+								"description": "How the prompt value is encoded.",
 								"type": "string",
 								"enum": [
 									"text",
@@ -3314,23 +3839,29 @@
 					}
 				},
 				"systemPrompts": {
+					"description": "Prompts sent as the system turn.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"id": {
+								"description": "Identifier of the prompt.",
 								"type": "string"
 							},
 							"value": {
+								"description": "Text of the prompt.",
 								"type": "string"
 							},
 							"timestamp": {
+								"description": "Epoch milliseconds the prompt was authored at.",
 								"type": "number"
 							},
 							"active": {
+								"description": "Whether the prompt is sent with the request.",
 								"type": "boolean"
 							},
 							"contentType": {
+								"description": "How the prompt value is encoded.",
 								"type": "string",
 								"enum": [
 									"text",
@@ -3350,21 +3881,25 @@
 					}
 				},
 				"mcpConfig": {
+					"description": "MCP server configuration the request draws tools from, as JSON.",
 					"type": "string"
 				},
 				"enabledTools": {
+					"description": "Names of the MCP tools the model may call.",
 					"type": "array",
 					"items": {
 						"type": "string"
 					}
 				},
 				"clientTools": {
+					"description": "Client-side toolsets exposed to the model.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
 							"id": {
-								"type": "string"
+								"type": "string",
+								"description": "Handle of the toolset."
 							},
 							"tools": {
 								"type": "array",
@@ -3372,14 +3907,16 @@
 									"type": "object",
 									"properties": {
 										"id": {
-											"type": "string"
+											"type": "string",
+											"description": "Handle of the tool within the toolset."
 										}
 									},
 									"required": [
 										"id"
 									],
 									"additionalProperties": false
-								}
+								},
+								"description": "Tools selected from the toolset."
 							}
 						},
 						"required": [
@@ -3390,22 +3927,27 @@
 					}
 				},
 				"auth": {
+					"description": "Credentials applied to the request.",
 					"oneOf": [
 						{
 							"type": "object",
 							"properties": {
 								"id": {
+									"description": "Identifier of the credential set.",
 									"type": "string"
 								},
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"type": {
 									"type": "string",
-									"const": "noauth"
+									"const": "noauth",
+									"description": "No authorization."
 								}
 							},
 							"required": [
@@ -3417,12 +3959,15 @@
 							"type": "object",
 							"properties": {
 								"name": {
+									"description": "Display name of the credential set.",
 									"type": "string"
 								},
 								"description": {
+									"description": "Human-readable note about the credential set.",
 									"type": "string"
 								},
 								"credentials": {
+									"description": "Credential fields for the auth type, as key-value pairs.",
 									"oneOf": [
 										{
 											"type": "array",
@@ -3430,23 +3975,28 @@
 												"type": "object",
 												"properties": {
 													"key": {
-														"type": "string"
+														"type": "string",
+														"description": "Name of the credential field."
 													},
-													"value": {}
+													"value": {
+														"description": "Value of the credential field."
+													}
 												},
 												"required": [
 													"key",
 													"value"
 												],
 												"additionalProperties": false
-											}
+											},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										},
 										{
 											"type": "object",
 											"propertyNames": {
 												"type": "string"
 											},
-											"additionalProperties": {}
+											"additionalProperties": {},
+											"description": "Credential fields for the auth type, as key-value pairs."
 										}
 									]
 								},
@@ -3468,7 +4018,8 @@
 										"azure",
 										"sasl",
 										"inherit"
-									]
+									],
+									"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 								}
 							},
 							"required": [
@@ -3479,6 +4030,7 @@
 					]
 				},
 				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 					"type": "number"
 				}
 			},
@@ -3493,41 +4045,52 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "data-request"
+							"const": "data-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Connection string for the data source.",
 							"type": "string"
 						},
 						"query": {
+							"description": "Statement to run. Left empty, the request introspects the source instead.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -3539,12 +4102,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -3552,23 +4118,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -3590,7 +4161,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -3601,6 +4173,7 @@
 							]
 						},
 						"visualizations": {
+							"description": "Charts drawn from the result, in the order they are shown.",
 							"type": "array",
 							"items": {
 								"oneOf": [
@@ -3639,13 +4212,16 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"type": {
 							"type": "string",
-							"const": "postgres"
+							"const": "postgres",
+							"description": "Data source the request targets."
 						},
 						"settings": {
+							"description": "Execution and parse settings for the source.",
 							"type": "object",
 							"properties": {
 								"rowLimit": {
@@ -3682,41 +4258,52 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "data-request"
+							"const": "data-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Connection string for the data source.",
 							"type": "string"
 						},
 						"query": {
+							"description": "Statement to run. Left empty, the request introspects the source instead.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -3728,12 +4315,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -3741,23 +4331,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -3779,7 +4374,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -3790,6 +4386,7 @@
 							]
 						},
 						"visualizations": {
+							"description": "Charts drawn from the result, in the order they are shown.",
 							"type": "array",
 							"items": {
 								"oneOf": [
@@ -3828,13 +4425,16 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"type": {
 							"type": "string",
-							"const": "mysql"
+							"const": "mysql",
+							"description": "Data source the request targets."
 						},
 						"settings": {
+							"description": "Execution and parse settings for the source.",
 							"type": "object",
 							"properties": {
 								"rowLimit": {
@@ -3867,41 +4467,52 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "data-request"
+							"const": "data-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Connection string for the data source.",
 							"type": "string"
 						},
 						"query": {
+							"description": "Statement to run. Left empty, the request introspects the source instead.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -3913,12 +4524,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -3926,23 +4540,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -3964,7 +4583,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -3975,6 +4595,7 @@
 							]
 						},
 						"visualizations": {
+							"description": "Charts drawn from the result, in the order they are shown.",
 							"type": "array",
 							"items": {
 								"oneOf": [
@@ -4013,13 +4634,16 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"type": {
 							"type": "string",
-							"const": "redis"
+							"const": "redis",
+							"description": "Data source the request targets."
 						},
 						"settings": {
+							"description": "Execution and parse settings for the source.",
 							"type": "object",
 							"properties": {
 								"queryTimeoutMs": {
@@ -4046,41 +4670,52 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "data-request"
+							"const": "data-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Connection string for the data source.",
 							"type": "string"
 						},
 						"query": {
+							"description": "Statement to run. Left empty, the request introspects the source instead.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -4092,12 +4727,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -4105,23 +4743,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -4143,7 +4786,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -4154,6 +4798,7 @@
 							]
 						},
 						"visualizations": {
+							"description": "Charts drawn from the result, in the order they are shown.",
 							"type": "array",
 							"items": {
 								"oneOf": [
@@ -4192,13 +4837,16 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"type": {
 							"type": "string",
-							"const": "csv"
+							"const": "csv",
+							"description": "Data source the request targets."
 						},
 						"settings": {
+							"description": "Execution and parse settings for the source.",
 							"type": "object",
 							"properties": {
 								"rowLimit": {
@@ -4239,41 +4887,52 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "data-request"
+							"const": "data-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Connection string for the data source.",
 							"type": "string"
 						},
 						"query": {
+							"description": "Statement to run. Left empty, the request introspects the source instead.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -4285,12 +4944,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -4298,23 +4960,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -4336,7 +5003,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -4347,6 +5015,7 @@
 							]
 						},
 						"visualizations": {
+							"description": "Charts drawn from the result, in the order they are shown.",
 							"type": "array",
 							"items": {
 								"oneOf": [
@@ -4385,13 +5054,16 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"type": {
 							"type": "string",
-							"const": "json"
+							"const": "json",
+							"description": "Data source the request targets."
 						},
 						"settings": {
+							"description": "Execution and parse settings for the source.",
 							"type": "object",
 							"properties": {
 								"rowLimit": {
@@ -4424,41 +5096,52 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "data-request"
+							"const": "data-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Connection string for the data source.",
 							"type": "string"
 						},
 						"query": {
+							"description": "Statement to run. Left empty, the request introspects the source instead.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -4470,12 +5153,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -4483,23 +5169,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -4521,7 +5212,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -4532,6 +5224,7 @@
 							]
 						},
 						"visualizations": {
+							"description": "Charts drawn from the result, in the order they are shown.",
 							"type": "array",
 							"items": {
 								"oneOf": [
@@ -4570,13 +5263,16 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"type": {
 							"type": "string",
-							"const": "xlsx"
+							"const": "xlsx",
+							"description": "Data source the request targets."
 						},
 						"settings": {
+							"description": "Execution and parse settings for the source.",
 							"type": "object",
 							"properties": {
 								"rowLimit": {
@@ -4609,41 +5305,52 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "data-request"
+							"const": "data-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Connection string for the data source.",
 							"type": "string"
 						},
 						"query": {
+							"description": "Statement to run. Left empty, the request introspects the source instead.",
 							"type": "string"
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -4655,12 +5362,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -4668,23 +5378,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -4706,7 +5421,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -4717,6 +5433,7 @@
 							]
 						},
 						"visualizations": {
+							"description": "Charts drawn from the result, in the order they are shown.",
 							"type": "array",
 							"items": {
 								"oneOf": [
@@ -4755,9 +5472,11 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"type": {
+							"description": "Data source the request targets. Absent until one is picked.",
 							"type": "null"
 						}
 					},
@@ -4774,41 +5493,51 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "kafka-request"
+							"const": "kafka-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Bootstrap servers the client connects to.",
 							"type": "array",
 							"items": {
 								"type": "string"
 							}
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -4820,12 +5549,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -4833,23 +5565,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -4871,7 +5608,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -4882,15 +5620,19 @@
 							]
 						},
 						"settings": {
+							"description": "Transport settings for the connection.",
 							"type": "object",
 							"properties": {
 								"secureConnection": {
+									"description": "Whether the connection uses TLS.",
 									"type": "boolean"
 								},
 								"strictSSL": {
+									"description": "Whether the broker certificate is verified.",
 									"type": "boolean"
 								},
 								"compression": {
+									"description": "Codec applied to produced records.",
 									"type": "string",
 									"enum": [
 										"gzip",
@@ -4904,13 +5646,15 @@
 							"additionalProperties": false
 						},
 						"schema": {
+							"description": "Schema used for every topic, from an API specification or a schema registry. A topic-level `schema` overrides it.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "none"
+											"const": "none",
+											"description": "Where the schema is loaded from."
 										}
 									},
 									"required": [
@@ -4923,7 +5667,8 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "auto"
+											"const": "auto",
+											"description": "Where the schema is loaded from."
 										}
 									},
 									"required": [
@@ -4936,10 +5681,12 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "file"
+											"const": "file",
+											"description": "Where the schema is loaded from."
 										},
 										"location": {
-											"type": "string"
+											"type": "string",
+											"description": "Path to the schema file, relative to the working directory."
 										}
 									},
 									"required": [
@@ -4953,15 +5700,19 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "api"
+											"const": "api",
+											"description": "Where the schema is loaded from."
 										},
 										"apiId": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the Postman API."
 										},
 										"versionId": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the API version the schema belongs to."
 										},
 										"releaseId": {
+											"description": "Identifier of the release to pin the schema to. Defaults to the latest.",
 											"type": "string"
 										}
 									},
@@ -4977,10 +5728,12 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "specification"
+											"const": "specification",
+											"description": "Where the schema is loaded from."
 										},
 										"specificationId": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the Postman specification."
 										}
 									},
 									"required": [
@@ -4994,12 +5747,15 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "url"
+											"const": "url",
+											"description": "Where the schema is loaded from."
 										},
 										"url": {
-											"type": "string"
+											"type": "string",
+											"description": "URL the schema is fetched from."
 										},
 										"auth": {
+											"description": "Credentials used to fetch the schema.",
 											"oneOf": [
 												{
 													"oneOf": [
@@ -5007,17 +5763,21 @@
 															"type": "object",
 															"properties": {
 																"id": {
+																	"description": "Identifier of the credential set.",
 																	"type": "string"
 																},
 																"name": {
+																	"description": "Display name of the credential set.",
 																	"type": "string"
 																},
 																"description": {
+																	"description": "Human-readable note about the credential set.",
 																	"type": "string"
 																},
 																"type": {
 																	"type": "string",
-																	"const": "noauth"
+																	"const": "noauth",
+																	"description": "No authorization."
 																}
 															},
 															"required": [
@@ -5029,12 +5789,15 @@
 															"type": "object",
 															"properties": {
 																"name": {
+																	"description": "Display name of the credential set.",
 																	"type": "string"
 																},
 																"description": {
+																	"description": "Human-readable note about the credential set.",
 																	"type": "string"
 																},
 																"credentials": {
+																	"description": "Credential fields for the auth type, as key-value pairs.",
 																	"oneOf": [
 																		{
 																			"type": "array",
@@ -5042,23 +5805,28 @@
 																				"type": "object",
 																				"properties": {
 																					"key": {
-																						"type": "string"
+																						"type": "string",
+																						"description": "Name of the credential field."
 																					},
-																					"value": {}
+																					"value": {
+																						"description": "Value of the credential field."
+																					}
 																				},
 																				"required": [
 																					"key",
 																					"value"
 																				],
 																				"additionalProperties": false
-																			}
+																			},
+																			"description": "Credential fields for the auth type, as key-value pairs."
 																		},
 																		{
 																			"type": "object",
 																			"propertyNames": {
 																				"type": "string"
 																			},
-																			"additionalProperties": {}
+																			"additionalProperties": {},
+																			"description": "Credential fields for the auth type, as key-value pairs."
 																		}
 																	]
 																},
@@ -5080,7 +5848,8 @@
 																		"azure",
 																		"sasl",
 																		"inherit"
-																	]
+																	],
+																	"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 																}
 															},
 															"required": [
@@ -5098,15 +5867,19 @@
 																"type": "object",
 																"properties": {
 																	"id": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Identifier of the credential set."
 																	},
 																	"name": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Display name of the credential set."
 																	},
 																	"description": {
+																		"description": "Human-readable note about the credential set.",
 																		"type": "string"
 																	},
 																	"rules": {
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																		"oneOf": [
 																			{
 																				"type": "array",
@@ -5117,10 +5890,12 @@
 																							"type": "string",
 																							"enum": [
 																								"url"
-																							]
+																							],
+																							"description": "Property the rule matches on."
 																						},
 																						"value": {
-																							"type": "string"
+																							"type": "string",
+																							"description": "Value the property has to match."
 																						}
 																					},
 																					"required": [
@@ -5128,25 +5903,29 @@
 																						"value"
 																					],
 																					"additionalProperties": false
-																				}
+																				},
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			},
 																			{
 																				"type": "object",
 																				"properties": {
 																					"url": {
-																						"type": "string"
+																						"type": "string",
+																						"description": "URL pattern the credential set matches."
 																					}
 																				},
 																				"required": [
 																					"url"
 																				],
-																				"additionalProperties": false
+																				"additionalProperties": false,
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			}
 																		]
 																	},
 																	"type": {
 																		"type": "string",
-																		"const": "noauth"
+																		"const": "noauth",
+																		"description": "No authorization."
 																	}
 																},
 																"required": [
@@ -5160,15 +5939,19 @@
 																"type": "object",
 																"properties": {
 																	"id": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Identifier of the credential set."
 																	},
 																	"name": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Display name of the credential set."
 																	},
 																	"description": {
+																		"description": "Human-readable note about the credential set.",
 																		"type": "string"
 																	},
 																	"rules": {
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																		"oneOf": [
 																			{
 																				"type": "array",
@@ -5179,10 +5962,12 @@
 																							"type": "string",
 																							"enum": [
 																								"url"
-																							]
+																							],
+																							"description": "Property the rule matches on."
 																						},
 																						"value": {
-																							"type": "string"
+																							"type": "string",
+																							"description": "Value the property has to match."
 																						}
 																					},
 																					"required": [
@@ -5190,23 +5975,27 @@
 																						"value"
 																					],
 																					"additionalProperties": false
-																				}
+																				},
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			},
 																			{
 																				"type": "object",
 																				"properties": {
 																					"url": {
-																						"type": "string"
+																						"type": "string",
+																						"description": "URL pattern the credential set matches."
 																					}
 																				},
 																				"required": [
 																					"url"
 																				],
-																				"additionalProperties": false
+																				"additionalProperties": false,
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			}
 																		]
 																	},
 																	"credentials": {
+																		"description": "Credential fields for the auth type, as key-value pairs.",
 																		"oneOf": [
 																			{
 																				"type": "array",
@@ -5214,23 +6003,28 @@
 																					"type": "object",
 																					"properties": {
 																						"key": {
-																							"type": "string"
+																							"type": "string",
+																							"description": "Name of the credential field."
 																						},
-																						"value": {}
+																						"value": {
+																							"description": "Value of the credential field."
+																						}
 																					},
 																					"required": [
 																						"key",
 																						"value"
 																					],
 																					"additionalProperties": false
-																				}
+																				},
+																				"description": "Credential fields for the auth type, as key-value pairs."
 																			},
 																			{
 																				"type": "object",
 																				"propertyNames": {
 																					"type": "string"
 																				},
-																				"additionalProperties": {}
+																				"additionalProperties": {},
+																				"description": "Credential fields for the auth type, as key-value pairs."
 																			}
 																		]
 																	},
@@ -5251,7 +6045,8 @@
 																			"asap",
 																			"azure",
 																			"sasl"
-																		]
+																		],
+																		"description": "Auth scheme to apply."
 																	}
 																},
 																"required": [
@@ -5276,20 +6071,25 @@
 							]
 						},
 						"messages": {
+							"description": "Path to the messages directory.",
 							"type": "string"
 						},
 						"scripts": {
+							"description": "Scripts that run on events in the request execution lifecycle.",
 							"type": "array",
 							"items": {
 								"type": "object",
 								"properties": {
 									"type": {
-										"type": "string"
+										"type": "string",
+										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
-										"type": "string"
+										"type": "string",
+										"description": "Source of the script."
 									},
 									"language": {
+										"description": "Language the script is written in.",
 										"type": "string",
 										"enum": [
 											"text/javascript"
@@ -5304,14 +6104,16 @@
 											"type": "object",
 											"properties": {
 												"id": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the package."
 												}
 											},
 											"required": [
 												"id"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Package Library packages the script imports, keyed by the name it imports them under."
 									},
 									"requests": {
 										"type": "object",
@@ -5322,16 +6124,19 @@
 											"type": "object",
 											"properties": {
 												"workspace": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the workspace."
 												},
 												"collection": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the collection."
 												},
 												"location": {
 													"type": "array",
 													"items": {
 														"type": "string"
-													}
+													},
+													"description": "Path to the request, from the collection root."
 												}
 											},
 											"required": [
@@ -5340,7 +6145,8 @@
 												"location"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Collection requests the script sends, keyed by the name it references them under."
 									}
 								},
 								"required": [
@@ -5351,13 +6157,16 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"mode": {
 							"type": "string",
-							"const": "producer"
+							"const": "producer",
+							"description": "Whether the request produces or consumes records."
 						},
 						"acknowledgements": {
+							"description": "How many brokers acknowledge a send. Maps to the Kafka levels 0, 1, and -1.",
 							"type": "string",
 							"enum": [
 								"all",
@@ -5376,41 +6185,51 @@
 					"type": "object",
 					"properties": {
 						"id": {
+							"description": "Identifier of the item.",
 							"type": "string"
 						},
 						"name": {
+							"description": "Display name of the item.",
 							"type": "string"
 						},
 						"description": {
+							"description": "Markdown documentation.",
 							"type": "string"
 						},
 						"$kind": {
 							"type": "string",
-							"const": "kafka-request"
+							"const": "kafka-request",
+							"description": "Type identifier for the request file."
 						},
 						"url": {
+							"description": "Bootstrap servers the client connects to.",
 							"type": "array",
 							"items": {
 								"type": "string"
 							}
 						},
 						"auth": {
+							"description": "Credentials applied to the connection.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"id": {
+											"description": "Identifier of the credential set.",
 											"type": "string"
 										},
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"type": {
 											"type": "string",
-											"const": "noauth"
+											"const": "noauth",
+											"description": "No authorization."
 										}
 									},
 									"required": [
@@ -5422,12 +6241,15 @@
 									"type": "object",
 									"properties": {
 										"name": {
+											"description": "Display name of the credential set.",
 											"type": "string"
 										},
 										"description": {
+											"description": "Human-readable note about the credential set.",
 											"type": "string"
 										},
 										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
 											"oneOf": [
 												{
 													"type": "array",
@@ -5435,23 +6257,28 @@
 														"type": "object",
 														"properties": {
 															"key": {
-																"type": "string"
+																"type": "string",
+																"description": "Name of the credential field."
 															},
-															"value": {}
+															"value": {
+																"description": "Value of the credential field."
+															}
 														},
 														"required": [
 															"key",
 															"value"
 														],
 														"additionalProperties": false
-													}
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												},
 												{
 													"type": "object",
 													"propertyNames": {
 														"type": "string"
 													},
-													"additionalProperties": {}
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
 												}
 											]
 										},
@@ -5473,7 +6300,8 @@
 												"azure",
 												"sasl",
 												"inherit"
-											]
+											],
+											"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 										}
 									},
 									"required": [
@@ -5484,15 +6312,19 @@
 							]
 						},
 						"settings": {
+							"description": "Transport settings for the connection.",
 							"type": "object",
 							"properties": {
 								"secureConnection": {
+									"description": "Whether the connection uses TLS.",
 									"type": "boolean"
 								},
 								"strictSSL": {
+									"description": "Whether the broker certificate is verified.",
 									"type": "boolean"
 								},
 								"compression": {
+									"description": "Codec applied to produced records.",
 									"type": "string",
 									"enum": [
 										"gzip",
@@ -5506,13 +6338,15 @@
 							"additionalProperties": false
 						},
 						"schema": {
+							"description": "Schema used for every topic, from an API specification or a schema registry. A topic-level `schema` overrides it.",
 							"oneOf": [
 								{
 									"type": "object",
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "none"
+											"const": "none",
+											"description": "Where the schema is loaded from."
 										}
 									},
 									"required": [
@@ -5525,7 +6359,8 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "auto"
+											"const": "auto",
+											"description": "Where the schema is loaded from."
 										}
 									},
 									"required": [
@@ -5538,10 +6373,12 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "file"
+											"const": "file",
+											"description": "Where the schema is loaded from."
 										},
 										"location": {
-											"type": "string"
+											"type": "string",
+											"description": "Path to the schema file, relative to the working directory."
 										}
 									},
 									"required": [
@@ -5555,15 +6392,19 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "api"
+											"const": "api",
+											"description": "Where the schema is loaded from."
 										},
 										"apiId": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the Postman API."
 										},
 										"versionId": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the API version the schema belongs to."
 										},
 										"releaseId": {
+											"description": "Identifier of the release to pin the schema to. Defaults to the latest.",
 											"type": "string"
 										}
 									},
@@ -5579,10 +6420,12 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "specification"
+											"const": "specification",
+											"description": "Where the schema is loaded from."
 										},
 										"specificationId": {
-											"type": "string"
+											"type": "string",
+											"description": "Identifier of the Postman specification."
 										}
 									},
 									"required": [
@@ -5596,12 +6439,15 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"const": "url"
+											"const": "url",
+											"description": "Where the schema is loaded from."
 										},
 										"url": {
-											"type": "string"
+											"type": "string",
+											"description": "URL the schema is fetched from."
 										},
 										"auth": {
+											"description": "Credentials used to fetch the schema.",
 											"oneOf": [
 												{
 													"oneOf": [
@@ -5609,17 +6455,21 @@
 															"type": "object",
 															"properties": {
 																"id": {
+																	"description": "Identifier of the credential set.",
 																	"type": "string"
 																},
 																"name": {
+																	"description": "Display name of the credential set.",
 																	"type": "string"
 																},
 																"description": {
+																	"description": "Human-readable note about the credential set.",
 																	"type": "string"
 																},
 																"type": {
 																	"type": "string",
-																	"const": "noauth"
+																	"const": "noauth",
+																	"description": "No authorization."
 																}
 															},
 															"required": [
@@ -5631,12 +6481,15 @@
 															"type": "object",
 															"properties": {
 																"name": {
+																	"description": "Display name of the credential set.",
 																	"type": "string"
 																},
 																"description": {
+																	"description": "Human-readable note about the credential set.",
 																	"type": "string"
 																},
 																"credentials": {
+																	"description": "Credential fields for the auth type, as key-value pairs.",
 																	"oneOf": [
 																		{
 																			"type": "array",
@@ -5644,23 +6497,28 @@
 																				"type": "object",
 																				"properties": {
 																					"key": {
-																						"type": "string"
+																						"type": "string",
+																						"description": "Name of the credential field."
 																					},
-																					"value": {}
+																					"value": {
+																						"description": "Value of the credential field."
+																					}
 																				},
 																				"required": [
 																					"key",
 																					"value"
 																				],
 																				"additionalProperties": false
-																			}
+																			},
+																			"description": "Credential fields for the auth type, as key-value pairs."
 																		},
 																		{
 																			"type": "object",
 																			"propertyNames": {
 																				"type": "string"
 																			},
-																			"additionalProperties": {}
+																			"additionalProperties": {},
+																			"description": "Credential fields for the auth type, as key-value pairs."
 																		}
 																	]
 																},
@@ -5682,7 +6540,8 @@
 																		"azure",
 																		"sasl",
 																		"inherit"
-																	]
+																	],
+																	"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 																}
 															},
 															"required": [
@@ -5700,15 +6559,19 @@
 																"type": "object",
 																"properties": {
 																	"id": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Identifier of the credential set."
 																	},
 																	"name": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Display name of the credential set."
 																	},
 																	"description": {
+																		"description": "Human-readable note about the credential set.",
 																		"type": "string"
 																	},
 																	"rules": {
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																		"oneOf": [
 																			{
 																				"type": "array",
@@ -5719,10 +6582,12 @@
 																							"type": "string",
 																							"enum": [
 																								"url"
-																							]
+																							],
+																							"description": "Property the rule matches on."
 																						},
 																						"value": {
-																							"type": "string"
+																							"type": "string",
+																							"description": "Value the property has to match."
 																						}
 																					},
 																					"required": [
@@ -5730,25 +6595,29 @@
 																						"value"
 																					],
 																					"additionalProperties": false
-																				}
+																				},
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			},
 																			{
 																				"type": "object",
 																				"properties": {
 																					"url": {
-																						"type": "string"
+																						"type": "string",
+																						"description": "URL pattern the credential set matches."
 																					}
 																				},
 																				"required": [
 																					"url"
 																				],
-																				"additionalProperties": false
+																				"additionalProperties": false,
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			}
 																		]
 																	},
 																	"type": {
 																		"type": "string",
-																		"const": "noauth"
+																		"const": "noauth",
+																		"description": "No authorization."
 																	}
 																},
 																"required": [
@@ -5762,15 +6631,19 @@
 																"type": "object",
 																"properties": {
 																	"id": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Identifier of the credential set."
 																	},
 																	"name": {
-																		"type": "string"
+																		"type": "string",
+																		"description": "Display name of the credential set."
 																	},
 																	"description": {
+																		"description": "Human-readable note about the credential set.",
 																		"type": "string"
 																	},
 																	"rules": {
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																		"oneOf": [
 																			{
 																				"type": "array",
@@ -5781,10 +6654,12 @@
 																							"type": "string",
 																							"enum": [
 																								"url"
-																							]
+																							],
+																							"description": "Property the rule matches on."
 																						},
 																						"value": {
-																							"type": "string"
+																							"type": "string",
+																							"description": "Value the property has to match."
 																						}
 																					},
 																					"required": [
@@ -5792,23 +6667,27 @@
 																						"value"
 																					],
 																					"additionalProperties": false
-																				}
+																				},
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			},
 																			{
 																				"type": "object",
 																				"properties": {
 																					"url": {
-																						"type": "string"
+																						"type": "string",
+																						"description": "URL pattern the credential set matches."
 																					}
 																				},
 																				"required": [
 																					"url"
 																				],
-																				"additionalProperties": false
+																				"additionalProperties": false,
+																				"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																			}
 																		]
 																	},
 																	"credentials": {
+																		"description": "Credential fields for the auth type, as key-value pairs.",
 																		"oneOf": [
 																			{
 																				"type": "array",
@@ -5816,23 +6695,28 @@
 																					"type": "object",
 																					"properties": {
 																						"key": {
-																							"type": "string"
+																							"type": "string",
+																							"description": "Name of the credential field."
 																						},
-																						"value": {}
+																						"value": {
+																							"description": "Value of the credential field."
+																						}
 																					},
 																					"required": [
 																						"key",
 																						"value"
 																					],
 																					"additionalProperties": false
-																				}
+																				},
+																				"description": "Credential fields for the auth type, as key-value pairs."
 																			},
 																			{
 																				"type": "object",
 																				"propertyNames": {
 																					"type": "string"
 																				},
-																				"additionalProperties": {}
+																				"additionalProperties": {},
+																				"description": "Credential fields for the auth type, as key-value pairs."
 																			}
 																		]
 																	},
@@ -5853,7 +6737,8 @@
 																			"asap",
 																			"azure",
 																			"sasl"
-																		]
+																		],
+																		"description": "Auth scheme to apply."
 																	}
 																},
 																"required": [
@@ -5878,20 +6763,25 @@
 							]
 						},
 						"messages": {
+							"description": "Path to the messages directory.",
 							"type": "string"
 						},
 						"scripts": {
+							"description": "Scripts that run on events in the request execution lifecycle.",
 							"type": "array",
 							"items": {
 								"type": "object",
 								"properties": {
 									"type": {
-										"type": "string"
+										"type": "string",
+										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
-										"type": "string"
+										"type": "string",
+										"description": "Source of the script."
 									},
 									"language": {
+										"description": "Language the script is written in.",
 										"type": "string",
 										"enum": [
 											"text/javascript"
@@ -5906,14 +6796,16 @@
 											"type": "object",
 											"properties": {
 												"id": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the package."
 												}
 											},
 											"required": [
 												"id"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Package Library packages the script imports, keyed by the name it imports them under."
 									},
 									"requests": {
 										"type": "object",
@@ -5924,16 +6816,19 @@
 											"type": "object",
 											"properties": {
 												"workspace": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the workspace."
 												},
 												"collection": {
-													"type": "string"
+													"type": "string",
+													"description": "Identifier of the collection."
 												},
 												"location": {
 													"type": "array",
 													"items": {
 														"type": "string"
-													}
+													},
+													"description": "Path to the request, from the collection root."
 												}
 											},
 											"required": [
@@ -5942,7 +6837,8 @@
 												"location"
 											],
 											"additionalProperties": false
-										}
+										},
+										"description": "Collection requests the script sends, keyed by the name it references them under."
 									}
 								},
 								"required": [
@@ -5953,11 +6849,13 @@
 							}
 						},
 						"order": {
+							"description": "Fractional index that orders the file among its siblings. Lower values come first.",
 							"type": "number"
 						},
 						"mode": {
 							"type": "string",
-							"const": "consumer"
+							"const": "consumer",
+							"description": "Whether the request produces or consumes records."
 						},
 						"topics": {
 							"type": "array",
@@ -5965,22 +6863,27 @@
 								"type": "object",
 								"properties": {
 									"name": {
-										"type": "string"
+										"type": "string",
+										"description": "Topic to consume. A leading `^` marks a regex; any other value is a literal name."
 									},
 									"disabled": {
+										"description": "Whether the entry is left out of the subscription.",
 										"type": "boolean"
 									},
 									"description": {
+										"description": "Human-readable note about the entry.",
 										"type": "string"
 									},
 									"schema": {
+										"description": "Schema for this topic, overriding the request-level one.",
 										"oneOf": [
 											{
 												"type": "object",
 												"properties": {
 													"source": {
 														"type": "string",
-														"const": "none"
+														"const": "none",
+														"description": "Where the schema is loaded from."
 													}
 												},
 												"required": [
@@ -5993,7 +6896,8 @@
 												"properties": {
 													"source": {
 														"type": "string",
-														"const": "auto"
+														"const": "auto",
+														"description": "Where the schema is loaded from."
 													}
 												},
 												"required": [
@@ -6006,10 +6910,12 @@
 												"properties": {
 													"source": {
 														"type": "string",
-														"const": "file"
+														"const": "file",
+														"description": "Where the schema is loaded from."
 													},
 													"location": {
-														"type": "string"
+														"type": "string",
+														"description": "Path to the schema file, relative to the working directory."
 													}
 												},
 												"required": [
@@ -6023,15 +6929,19 @@
 												"properties": {
 													"source": {
 														"type": "string",
-														"const": "api"
+														"const": "api",
+														"description": "Where the schema is loaded from."
 													},
 													"apiId": {
-														"type": "string"
+														"type": "string",
+														"description": "Identifier of the Postman API."
 													},
 													"versionId": {
-														"type": "string"
+														"type": "string",
+														"description": "Identifier of the API version the schema belongs to."
 													},
 													"releaseId": {
+														"description": "Identifier of the release to pin the schema to. Defaults to the latest.",
 														"type": "string"
 													}
 												},
@@ -6047,10 +6957,12 @@
 												"properties": {
 													"source": {
 														"type": "string",
-														"const": "specification"
+														"const": "specification",
+														"description": "Where the schema is loaded from."
 													},
 													"specificationId": {
-														"type": "string"
+														"type": "string",
+														"description": "Identifier of the Postman specification."
 													}
 												},
 												"required": [
@@ -6064,12 +6976,15 @@
 												"properties": {
 													"source": {
 														"type": "string",
-														"const": "url"
+														"const": "url",
+														"description": "Where the schema is loaded from."
 													},
 													"url": {
-														"type": "string"
+														"type": "string",
+														"description": "URL the schema is fetched from."
 													},
 													"auth": {
+														"description": "Credentials used to fetch the schema.",
 														"oneOf": [
 															{
 																"oneOf": [
@@ -6077,17 +6992,21 @@
 																		"type": "object",
 																		"properties": {
 																			"id": {
+																				"description": "Identifier of the credential set.",
 																				"type": "string"
 																			},
 																			"name": {
+																				"description": "Display name of the credential set.",
 																				"type": "string"
 																			},
 																			"description": {
+																				"description": "Human-readable note about the credential set.",
 																				"type": "string"
 																			},
 																			"type": {
 																				"type": "string",
-																				"const": "noauth"
+																				"const": "noauth",
+																				"description": "No authorization."
 																			}
 																		},
 																		"required": [
@@ -6099,12 +7018,15 @@
 																		"type": "object",
 																		"properties": {
 																			"name": {
+																				"description": "Display name of the credential set.",
 																				"type": "string"
 																			},
 																			"description": {
+																				"description": "Human-readable note about the credential set.",
 																				"type": "string"
 																			},
 																			"credentials": {
+																				"description": "Credential fields for the auth type, as key-value pairs.",
 																				"oneOf": [
 																					{
 																						"type": "array",
@@ -6112,23 +7034,28 @@
 																							"type": "object",
 																							"properties": {
 																								"key": {
-																									"type": "string"
+																									"type": "string",
+																									"description": "Name of the credential field."
 																								},
-																								"value": {}
+																								"value": {
+																									"description": "Value of the credential field."
+																								}
 																							},
 																							"required": [
 																								"key",
 																								"value"
 																							],
 																							"additionalProperties": false
-																						}
+																						},
+																						"description": "Credential fields for the auth type, as key-value pairs."
 																					},
 																					{
 																						"type": "object",
 																						"propertyNames": {
 																							"type": "string"
 																						},
-																						"additionalProperties": {}
+																						"additionalProperties": {},
+																						"description": "Credential fields for the auth type, as key-value pairs."
 																					}
 																				]
 																			},
@@ -6150,7 +7077,8 @@
 																					"azure",
 																					"sasl",
 																					"inherit"
-																				]
+																				],
+																				"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
 																			}
 																		},
 																		"required": [
@@ -6168,15 +7096,19 @@
 																			"type": "object",
 																			"properties": {
 																				"id": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Identifier of the credential set."
 																				},
 																				"name": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Display name of the credential set."
 																				},
 																				"description": {
+																					"description": "Human-readable note about the credential set.",
 																					"type": "string"
 																				},
 																				"rules": {
+																					"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																					"oneOf": [
 																						{
 																							"type": "array",
@@ -6187,10 +7119,12 @@
 																										"type": "string",
 																										"enum": [
 																											"url"
-																										]
+																										],
+																										"description": "Property the rule matches on."
 																									},
 																									"value": {
-																										"type": "string"
+																										"type": "string",
+																										"description": "Value the property has to match."
 																									}
 																								},
 																								"required": [
@@ -6198,25 +7132,29 @@
 																									"value"
 																								],
 																								"additionalProperties": false
-																							}
+																							},
+																							"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																						},
 																						{
 																							"type": "object",
 																							"properties": {
 																								"url": {
-																									"type": "string"
+																									"type": "string",
+																									"description": "URL pattern the credential set matches."
 																								}
 																							},
 																							"required": [
 																								"url"
 																							],
-																							"additionalProperties": false
+																							"additionalProperties": false,
+																							"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																						}
 																					]
 																				},
 																				"type": {
 																					"type": "string",
-																					"const": "noauth"
+																					"const": "noauth",
+																					"description": "No authorization."
 																				}
 																			},
 																			"required": [
@@ -6230,15 +7168,19 @@
 																			"type": "object",
 																			"properties": {
 																				"id": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Identifier of the credential set."
 																				},
 																				"name": {
-																					"type": "string"
+																					"type": "string",
+																					"description": "Display name of the credential set."
 																				},
 																				"description": {
+																					"description": "Human-readable note about the credential set.",
 																					"type": "string"
 																				},
 																				"rules": {
+																					"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
 																					"oneOf": [
 																						{
 																							"type": "array",
@@ -6249,10 +7191,12 @@
 																										"type": "string",
 																										"enum": [
 																											"url"
-																										]
+																										],
+																										"description": "Property the rule matches on."
 																									},
 																									"value": {
-																										"type": "string"
+																										"type": "string",
+																										"description": "Value the property has to match."
 																									}
 																								},
 																								"required": [
@@ -6260,23 +7204,27 @@
 																									"value"
 																								],
 																								"additionalProperties": false
-																							}
+																							},
+																							"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																						},
 																						{
 																							"type": "object",
 																							"properties": {
 																								"url": {
-																									"type": "string"
+																									"type": "string",
+																									"description": "URL pattern the credential set matches."
 																								}
 																							},
 																							"required": [
 																								"url"
 																							],
-																							"additionalProperties": false
+																							"additionalProperties": false,
+																							"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
 																						}
 																					]
 																				},
 																				"credentials": {
+																					"description": "Credential fields for the auth type, as key-value pairs.",
 																					"oneOf": [
 																						{
 																							"type": "array",
@@ -6284,23 +7232,28 @@
 																								"type": "object",
 																								"properties": {
 																									"key": {
-																										"type": "string"
+																										"type": "string",
+																										"description": "Name of the credential field."
 																									},
-																									"value": {}
+																									"value": {
+																										"description": "Value of the credential field."
+																									}
 																								},
 																								"required": [
 																									"key",
 																									"value"
 																								],
 																								"additionalProperties": false
-																							}
+																							},
+																							"description": "Credential fields for the auth type, as key-value pairs."
 																						},
 																						{
 																							"type": "object",
 																							"propertyNames": {
 																								"type": "string"
 																							},
-																							"additionalProperties": {}
+																							"additionalProperties": {},
+																							"description": "Credential fields for the auth type, as key-value pairs."
 																						}
 																					]
 																				},
@@ -6321,7 +7274,8 @@
 																						"asap",
 																						"azure",
 																						"sasl"
-																					]
+																					],
+																					"description": "Auth scheme to apply."
 																				}
 																			},
 																			"required": [
@@ -6346,6 +7300,7 @@
 										]
 									},
 									"partitions": {
+										"description": "Partitions to consume. Omitted, the entry consumes every partition it resolves to.",
 										"minItems": 1,
 										"type": "array",
 										"items": {
@@ -6353,10 +7308,12 @@
 										}
 									},
 									"startOffset": {
+										"description": "Offset the consume starts at, within each partition.",
 										"type": "string",
 										"pattern": "^\\d+$"
 									},
 									"endOffset": {
+										"description": "Offset the consume stops at, within each partition.",
 										"type": "string",
 										"pattern": "^\\d+$"
 									}
@@ -6365,7 +7322,8 @@
 									"name"
 								],
 								"additionalProperties": false
-							}
+							},
+							"description": "Topics the request consumes from."
 						},
 						"startPosition": {
 							"oneOf": [
@@ -6374,69 +7332,84 @@
 									"properties": {
 										"type": {
 											"type": "string",
-											"const": "beginning"
+											"const": "beginning",
+											"description": "Where in the log the consume starts."
 										}
 									},
 									"required": [
 										"type"
 									],
-									"additionalProperties": false
+									"additionalProperties": false,
+									"title": "From the beginning of the log"
 								},
 								{
 									"type": "object",
 									"properties": {
 										"type": {
 											"type": "string",
-											"const": "end"
+											"const": "end",
+											"description": "Where in the log the consume starts."
 										}
 									},
 									"required": [
 										"type"
 									],
-									"additionalProperties": false
+									"additionalProperties": false,
+									"title": "From the end of the log"
 								},
 								{
 									"type": "object",
 									"properties": {
 										"type": {
 											"type": "string",
-											"const": "timestamp"
+											"const": "timestamp",
+											"description": "Where in the log the consume starts."
 										},
 										"timestamp": {
-											"type": "number"
+											"type": "number",
+											"description": "Epoch milliseconds the consume starts from."
 										}
 									},
 									"required": [
 										"type",
 										"timestamp"
 									],
-									"additionalProperties": false
+									"additionalProperties": false,
+									"title": "From a timestamp"
 								}
-							]
+							],
+							"description": "Where in the log the consume starts."
 						},
 						"stopAfter": {
+							"description": "Conditions that end the consume. The first one reached wins.",
 							"type": "object",
 							"properties": {
 								"maxRecords": {
+									"description": "How many records to consume before stopping.",
 									"type": "number"
 								},
 								"maxDurationMs": {
+									"description": "How long to consume for before stopping, in milliseconds.",
 									"type": "number"
 								},
 								"idleMs": {
+									"description": "How long to wait without a record before stopping, in milliseconds.",
 									"type": "number"
 								},
 								"endPosition": {
+									"description": "Position that ends the consume. The record at the boundary is emitted, then the consume ends.",
 									"oneOf": [
 										{
 											"type": "object",
 											"properties": {
 												"type": {
 													"type": "string",
-													"const": "timestamp"
+													"const": "timestamp",
+													"description": "What the boundary is measured against."
 												},
 												"timestamp": {
-													"type": "number"
+													"type": "number",
+													"description": "Epoch milliseconds the consume stops at."
 												}
 											},
 											"required": [
@@ -6445,7 +7418,8 @@
 											],
 											"additionalProperties": false
 										}
-									]
+									],
+									"title": "Until a timestamp"
 								}
 							},
 							"additionalProperties": false
