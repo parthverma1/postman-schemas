@@ -109,7 +109,7 @@ Migrating from v2.1.0 to v3.0.0:
 ## Notes for agents
 
 - The v3.0.0 JSON Schema describes a whole collection as one JSON document. On-disk v3 YAML files have their own schemas. Validate each file with its FS schema; the whole-collection schema is for single-document JSON.
-- `name` defaults to the file name. Use the modeline (`# yaml-language-server: $schema=…`), not a `$schema:` key in the file (rejected by `additionalProperties: false`).
+- `name` defaults to the file name.
 - `order` sets sibling order. Examples and messages live in `.resources/<Request>.resources/{examples,messages}/`.
 - Pin a version. Don't use `/latest/` URLs; they move between releases.
 - The raw schemas can be fetched from any origin (CORS allows all). Internal `$ref`s are kept, not dereferenced. Every v3 definition is under `#/definitions/`, named `v3-<protocol>-<part>` (for example `v3-http-request`, `v3-grpc-auth`).
